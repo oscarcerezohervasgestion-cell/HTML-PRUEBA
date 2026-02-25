@@ -1,0 +1,5055 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Transferencia de Vehículo</title>
+<link rel="stylesheet" href="https://hervas.com/wp-content/themes/yootheme/css/theme.1.css?ver=1747901793">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- ✅ Open Sans con pesos normales + negritas -->
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- ✅ Forzar Open Sans en TODO (aunque haya inline Arial) + quitar cursivas -->
+    <style>
+      html, body {
+        font-family: "Open Sans", Arial, sans-serif !important;
+        font-style: normal !important;
+      }
+      *, *::before, *::after {
+        font-family: "Open Sans", Arial, sans-serif !important;
+        font-style: normal !important;
+      }
+      input, select, textarea, button {
+        font-family: "Open Sans", Arial, sans-serif !important;
+      }
+    </style>
+  </head>
+
+  <body>
+<!-- LOGO HERVÁS (ESQUINA SUPERIOR IZQUIERDA) -->
+<div style="
+  position:fixed;
+  top:18px;
+  left:18px;
+  z-index:9999;
+">
+  <img
+    src="https://hervas.com/wp-content/themes/yootheme/cache/bc/logo-bc358b3e.webp"
+    alt="Hervás Asesores"
+    style="height:70px;width:auto;display:block;"
+  />
+</div>
+<!-- Fondo + centrado -->
+<div style="min-height:100vh;background:#ffffff;padding:24px 12px;box-sizing:border-box;">
+  <!-- Tarjeta -->
+  <div style="max-width:1160px;margin:0 auto;background:#fff;border-radius:22px;box-shadow:0 18px 45px rgba(0,0,0,.12);">
+
+<!-- Cabecera tarjeta -->
+<div style="
+  background:#5d327a;
+  color:#fff;
+  padding:18px 18px;
+  display:flex;
+  align-items:center;
+">
+
+  <!-- TÍTULO -->
+  <div style="
+    flex:1;
+    text-align:center;
+    font-family:'Open Sans', Arial, sans-serif;
+    font-weight:900;
+    font-size:30px;
+    line-height:1.1;
+    text-transform:uppercase;
+    letter-spacing:0.6px;
+    color:#ffffff;
+    font-style:normal;
+    text-shadow:
+      -2px -2px 0 #5d327a,
+       2px -2px 0 #5d327a,
+      -2px  2px 0 #5d327a,
+       2px  2px 0 #5d327a,
+       0px  4px 0 rgba(0,0,0,0.25);
+  ">
+    TRANSFERENCIA DEL VEHÍCULO
+  </div>
+
+
+
+</div>
+
+
+    <!-- Cuerpo tarjeta -->
+    <div style="padding:18px 18px 20px 18px;">
+      <!-- ✅ GRID PADRE (2 columnas) -->
+      <div style="display:grid;grid-template-columns:1fr 340px;gap:18px;align-items:start;">
+
+        <!-- ===================== -->
+        <!-- COLUMNA IZQUIERDA -->
+        <!-- ===================== -->
+        <div style="display:grid;gap:14px;">
+          <!-- SUBTARJETA 1: DATOS DE CONTACTO -->
+          <div style="border:1px solid #e8ecf6;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.06);margin-bottom:14px;">
+            <div style="background:#5d327a;color:#fff;padding:12px 14px;font-weight:800;display:flex;align-items:center;gap:10px;">
+
+              <!-- Icono muñeco -->
+              <div style="width:28px;height:28px;border-radius:999px;background:#fff;display:flex;align-items:center;justify-content:center;flex:0 0 auto;">
+                <svg width="25" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M12 12c2.76 0 5-2.24 5-5S14.76 2 12 2 7 4.24 7 7s2.24 5 5 5Z" stroke="#000" stroke-width="2"/>
+                  <path d="M4 22c0-4.42 3.58-8 8-8s8 3.58 8 8" stroke="#000" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+              </div>
+
+              <span>Datos de contacto</span>
+            </div>
+
+            <div style="padding:14px;">
+
+              <!-- Email de contacto -->
+              <div>
+                <label style="font-weight:600">Email de contacto<span style="color:#d00;">*</span></label><br>
+                <input
+                  id="emailContacto"
+                  type="email"
+                  required
+                  placeholder="tuemail@gmail.com"
+                  style="width:100%;padding:12px;border-radius:10px;border:1px solid #d0d0d0;box-sizing:border-box"
+                />
+              </div>
+              
+              <div id="emailMsg" style="margin-top:6px;font-size:13px;"></div>
+
+
+              <!-- Teléfono de contacto -->
+              <div style="margin-top:12px;">
+                <label style="font-weight:600">Teléfono de contacto<span style="color:#d00;">*</span></label><br>
+                <input
+  id="telefonoContacto"
+  type="tel"
+  value="+34"
+  required
+  inputmode="tel"
+  autocomplete="tel"
+  placeholder="+34 666 66 66 66"
+  pattern="^\+\d{9,15}$"
+  maxlength="16"
+  style="width:100%;padding:12px;border-radius:10px;border:1px solid #d0d0d0;box-sizing:border-box"
+/>
+                
+              </div>
+<div id="telefonoMsg" style="margin-top:6px;font-size:13px;"></div>
+
+            </div>
+          </div>
+
+          <!-- SUBTARJETA 2: DATOS DEL VEHÍCULO -->
+          <div style="border:1px solid #e8ecf6;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.06);">
+
+            <div style="background:#5d327a;color:#fff;padding:12px 14px;font-weight:800;display:flex;align-items:center;gap:10px;">
+
+              <!-- ICONO DE COCHE BLANCO -->
+              <span style="
+                width:28px;
+                height:28px;
+                border-radius:999px;
+                background:#fff;
+                display:flex;
+                align-items:center;
+                justify-content:center;
+                flex:0 0 auto;
+              ">
+                <svg xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 420.849 420.849"
+                     width="25" height="25"
+                     style="display:block;">
+                  <g fill="#000">
+                    <path d="m81.123,216.924c-17.161,0-31.125,13.959-31.125,31.12 0,17.166 13.959,31.131 31.125,31.131 17.155,0 31.12-13.959 31.12-31.131-1.42109e-14-17.156-13.965-31.12-31.12-31.12zm0,44.956c-7.631,0-13.831-6.205-13.831-13.837 0-7.62 6.199-13.825 13.831-13.825 7.626,0 13.825,6.205 13.825,13.825-1.42109e-14,7.626-6.199,13.837-13.825,13.837z"/>
+                    <path d="m339.65,222.541c-15.612,0-28.308,12.702-28.308,28.308s12.702,28.32 28.308,28.32c15.606,0 28.308-12.713 28.308-28.32s-12.696-28.308-28.308-28.308zm0,39.339c-6.083,0-11.019-4.948-11.019-11.031 0-6.071 4.936-11.019 11.019-11.019 6.071,0 11.019,4.948 11.019,11.019 0,6.083-4.948,11.031-11.019,11.031z"/>
+                    <rect width="177.544" x="120.497" y="257.375" height="17.295"/>
+                    <polygon points="415.202,206.405 407.012,198.226 391.371,190.746 285.421,180.705 231.121,141.674 185.461,141.674 127.465,151.541 59.835,182.794 43.699,177.637 0,177.637 0,191.712 13.441,211.877 0,220.981 0,251.67 12.079,263.743 24.303,251.524 17.283,244.504 17.283,230.161 37.354,216.574 22.918,194.926 41.004,194.926 60.976,201.317 132.634,168.201 186.922,158.969 225.55,158.969 279.134,197.475 386.685,207.662 396.883,212.546 399.945,215.596 403.275,226.406 402.012,237.728 391.953,252.84 406.331,262.439 418.736,243.823 420.849,224.736"/>
+                  </g>
+                </svg>
+              </span>
+
+              <span>Datos del vehículo</span>
+            </div>
+
+            <div style="padding:14px;">
+
+              <!-- FORM (todos tus campos) -->
+              <div style="display:grid;grid-template-columns:1fr;gap:12px">
+
+<!-- Selector Coche / Moto -->
+<div style="margin:14px 0 18px 0;">
+  <div style="font-weight:700;margin-bottom:12px;">
+    Elige el vehículo</span>
+  </div>
+
+  <div style="display:flex;justify-content:center;gap:16px;">
+
+    <!-- COCHE -->
+    <label
+      onclick="seleccionarVehiculo('coche')"
+      id="card-coche"
+      style="
+        width:150px;
+        height:120px;
+        border:2px solid #5d327a;
+        border-radius:18px;
+        cursor:pointer;
+        overflow:hidden;
+        display:flex;
+        flex-direction:column;
+        justify-content:space-between;
+        box-shadow:0 8px 18px rgba(74,53,132,.18);
+      "
+    >
+      <input type="radio" name="tipoVehiculo" value="COCHE" checked style="display:none;">
+
+      <div style="flex:1;display:flex;align-items:center;justify-content:center;">
+        <img
+          src="https://hervas.com/wp-content/uploads/car-side-solid.svg"
+          alt="Coche"
+          style="width:48px;height:48px;"
+        >
+      </div>
+
+      <div
+        id="text-coche"
+        style="
+          width:100%;
+          text-align:center;
+          font-weight:700;
+          padding:10px 0;
+          background:#5d327a;
+          color:#fff;
+        "
+      >
+        Coche
+      </div>
+    </label>
+
+    <!-- MOTO -->
+    <label
+      onclick="seleccionarVehiculo('moto')"
+      id="card-moto"
+      style="
+        width:150px;
+        height:120px;
+        border:2px solid #e5e7eb;
+        border-radius:18px;
+        cursor:pointer;
+        overflow:hidden;
+        display:flex;
+        flex-direction:column;
+        justify-content:space-between;
+      "
+    >
+      <input type="radio" name="tipoVehiculo" value="MOTO" style="display:none;">
+
+      <div style="flex:1;display:flex;align-items:center;justify-content:center;">
+        <img
+          src="https://hervas.com/wp-content/uploads/motorcycle-solid.svg"
+          alt="Moto"
+          style="width:48px;height:48px;"
+        >
+      </div>
+
+      <div
+        id="text-moto"
+        style="
+          width:100%;
+          text-align:center;
+          font-weight:700;
+          padding:10px 0;
+          background:#f3f4f6;
+          color:#111;
+        "
+      >
+        Moto
+      </div>
+    </label>
+
+  </div>
+</div>
+
+
+                <!-- Matrícula -->
+                <div>
+                  <label style="font-weight:600">Matrícula del vehículo<span style="color:#d00;">*</span></label><br>
+                  <input
+                    id="matriculaVehiculo"
+                    type="text"
+                    required
+                    placeholder="Ej: 1234 ABC"
+                    style="width:100%;padding:12px;border-radius:10px;border:1px solid #d0d0d0;box-sizing:border-box;text-transform:uppercase;"
+                  />
+                </div>
+
+
+               <div>
+  <label style="font-weight:600">Marca<span style="color:#d00;">*</span></label><br>
+
+  <!-- COCHE: select -->
+  <select id="marca" required style="width:100%;padding:12px;border-radius:10px;border:1px solid #d0d0d0">
+    <option value="">Selecciona marca…</option>
+  </select>
+
+  <!-- MOTO: input libre -->
+  <input
+    id="marcaLibre"
+    type="text"
+    placeholder="Escribe la marca…"
+    style="display:none;width:100%;padding:12px;border-radius:10px;border:1px solid #d0d0d0;box-sizing:border-box;text-transform:uppercase;"
+  />
+</div>
+
+                <!-- Fecha primera matriculación (custom picker) -->
+                <div>
+                  <label style="font-weight:600">Fecha de primera matriculación<span style="color:#d00;">*</span></label><br>
+                  <div id="fechaWrap" style="position:relative;width:100%;">
+                    <input
+                      id="fechaInput"
+                      type="text"
+                      readonly
+                      placeholder="Selecciona fecha…"
+                      style="width:100%;padding:12px 40px 12px 12px;border-radius:10px;border:1px solid #d0d0d0;outline:none;box-sizing:border-box;background:#fff;cursor:pointer;"
+                    />
+                    <div
+                      id="fechaIcon"
+                      style="position:absolute;right:10px;top:50%;transform:translateY(-50%);width:22px;height:22px;opacity:.7;pointer-events:none;"
+                    >
+                      <!-- icono calendario (SVG inline) -->
+                      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M7 2v3M17 2v3" stroke="#5d327a" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M3.5 9h17" stroke="#5d327a" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M6 5h12a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3Z" stroke="#5d327a" stroke-width="2"/>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Combustible -->
+<div id="wrapCombustible">
+  <label style="font-weight:600">Combustible<span style="color:#d00;">*</span></label><br>
+  <select id="combustible" disabled style="width:100%;padding:12px;border-radius:10px;border:1px solid #d0d0d0">
+    <option value="">Selecciona combustible…</option>
+  </select>
+</div>
+
+<!-- CILINDRADA (solo moto) -->
+<div id="wrapCilindrada" style="display:none;">
+  <label style="font-weight:600">Cilindrada<span style="color:#d00;">*</span></label><br>
+  <select
+    id="cilindrada"
+    style="width:100%;padding:12px;border-radius:10px;border:1px solid #d0d0d0"
+  >
+    <option value="">Selecciona cilindrada...</option>
+
+  <option value="HASTA_50">Hasta 50 c.c.</option>
+  <option value="50_01_75">De 50,01 a 75 c.c.</option>
+  <option value="75_01_125">De 75,01 a 125 c.c.</option>
+  <option value="125_01_150">De 125,01 a 150 c.c.</option>
+  <option value="150_01_200">De 150,01 a 200 c.c.</option>
+  <option value="200_01_250">De 200,01 a 250 c.c.</option>
+  <option value="250_01_350">De 250,01 a 350 c.c.</option>
+  <option value="350_01_450">De 350,01 a 450 c.c.</option>
+  <option value="450_01_550">De 450,01 a 550 c.c.</option>
+  <option value="550_01_750">De 550,01 a 750 c.c.</option>
+  <option value="750_01_1000">De 750,01 a 1.000 c.c.</option>
+  <option value="1000_01_1200">De 1.000,01 a 1.200 c.c.</option>
+  <option value="1200_01_INF">De 1.200,01 c.c. y superior cilindrada.</option>
+  </select>
+</div>
+
+                <!-- Modelo (CUSTOM con preview hover) -->
+                <div style="position:relative">
+                  <label style="font-weight:600">Modelo<span style="color:#d00;">*</span></label><br>
+
+                  <input
+                    id="modeloInput"
+                    type="text"
+                    disabled
+                    placeholder="Selecciona modelo…"
+                    style="width:100%;padding:12px;border-radius:10px;border:1px solid #d0d0d0;box-sizing:border-box"
+                  />
+
+                  <div
+                    id="modeloList"
+                    style="display:none;position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;border:1px solid #e6e6e6;border-radius:12px;box-shadow:0 10px 26px rgba(0,0,0,.12);max-height:280px;overflow:auto;z-index:999999"
+                  ></div>
+
+                  <div
+                    id="modeloPreview"
+                    style="display:none;position:absolute;right:0;top:calc(100% + 6px);transform:translateX(105%);width:260px;background:#5d327a;color:#fff;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.18);padding:12px;z-index:1000000"
+                  ></div>
+                </div>
+
+                <!-- ✅ Checkbox: modelo no aparece -->
+                <div style="margin-top:10px;">
+                  <label style="
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-family:'Open Sans', Arial, sans-serif;
+  font-size:14px;
+  font-weight:600;        
+  line-height:1.25;
+  color:#111;            
+">
+  <input type="checkbox" id="modeloNoLista" style="transform:scale(1.15)" />
+  <span style="font-family:inherit;font-weight:inherit;">Mi vehículo no aparece en la lista</span>
+</label>
+
+                  <!-- Caja informativa -->
+                  <div
+                    id="modeloNoListaInfo"
+                    style="
+                      display:none;
+                      margin-top:10px;
+                      border:1px solid #000;
+                      border-radius:10px;
+                      padding:12px;
+                      background:#fff;
+                      color:#000;
+                      font-size:13px;
+                      line-height:1.45;
+                    "
+                  >
+                    <b>Dado que tu vehículo no aparece recogido en las tablas de valoración de la DGT introduce los datos manualmente</b>
+                  </div>
+
+                  <!-- Campos manuales (solo si checkbox ON) -->
+                  <div id="wrapModeloManual" style="display:none;margin-top:12px;">
+                    <div style="display:grid;gap:12px;">
+
+                      <div>
+                        <label style="font-weight:600">Modelo - (D.3) Permiso</label><br>
+                        <input
+                          id="modeloManual"
+                          type="text"
+                          placeholder="Ej: GOLF"
+                          style="width:100%;padding:12px;border-radius:10px;border:1px solid #d0d0d0;box-sizing:border-box"
+                        />
+                      </div>
+
+                      <div>
+                        <label style="font-weight:600">Cilindrada - P.1</label><br>
+                        <input
+                          id="ccManual"
+                          type="text"
+                          inputmode="numeric"
+                          placeholder="Ej: 1998"
+                          style="width:100%;padding:12px;border-radius:10px;border:1px solid #d0d0d0;box-sizing:border-box"
+                        />
+                      </div>
+
+                      <div>
+                        <label style="font-weight:600">Potencia Fiscal - P.2.1</label><br>
+                        <input
+                          id="cvfManual"
+                          type="text"
+                          inputmode="decimal"
+                          placeholder="Ej: 15,23"
+                          style="width:100%;padding:12px;border-radius:10px;border:1px solid #d0d0d0;box-sizing:border-box"
+                        />
+                      </div>
+
+                      <div>
+                        <label style="font-weight:600">CVF/KW - P.2</label><br>
+                        <input
+                          id="kwManual"
+                          type="text"
+                          inputmode="numeric"
+                          placeholder="Ej: 77"
+                          style="width:100%;padding:12px;border-radius:10px;border:1px solid #d0d0d0;box-sizing:border-box"
+                        />
+                      </div>
+
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Precio -->
+                <div id="wrapPrecioContrato" style="margin-top:12px;">
+                  <label style="font-weight:600">Precio<span style="color:#d00;">*</span></label><br>
+                  <input
+                    id="precioContrato"
+                    type="text"
+                    inputmode="decimal"
+                    placeholder="Precio por contrato: indicar"
+                    style="width:100%;padding:12px;border-radius:10px;border:1px solid #d0d0d0;box-sizing:border-box"
+                  />
+
+                  <!-- Chuletilla informativa -->
+                  <div
+                    style="
+                      margin-top:8px;
+                      padding:10px 12px;
+                      border-radius:10px;
+                      background:#f3f5fb;
+                      border:1px solid #e0e6ff;
+                      color:#5d327a;
+                      font-size:13px;
+                      line-height:1.45;
+                    "
+                  >
+                    <b>Nota:</b> La <b>base imponible</b> será el <b>valor por tablas</b> una vez aplicado el <b>factor de corrección</b> (años de uso).
+                    Si el <b>precio indicado en el contrato</b> es superior a esa base, se tomará como <b>base imponible</b> el precio del contrato.
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- FICHA TÉCNICA (se queda en la izquierda, debajo) -->
+              <div id="fichaWrap" style="display:none;margin-top:16px;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.10);border:1px solid #e8ecf6;background:#fff;">
+
+                <!-- CABECERA LIMPIA (como la foto) -->
+                <div style="
+                  background:#f3f5fb;
+                  color:#111;
+                  padding:14px 16px;
+                  font-weight:700;
+                  font-size:16px;
+                  border-bottom:1px solid rgba(0,0,0,.08);
+                ">
+                  Datos técnicos de tu vehículo
+                </div>
+
+                <!-- CUERPO -->
+                <div style="background:#fff;color:#111;padding:16px;">
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;">
+
+                    <!-- COLUMNA IZQUIERDA -->
+                    <div style="display:grid;gap:12px;">
+
+                      <div style="border-bottom:1px solid rgba(0,0,0,.05);padding-bottom:10px;">
+                        <div style="font-size:12px;color:#555;font-weight:500;">Marca</div>
+                        <div id="ft_marca" style="font-size:16px;font-weight:600;color:#111;"></div>
+                      </div>
+
+                      <div style="border-bottom:1px solid rgba(0,0,0,.05);padding-bottom:10px;">
+                        <div style="font-size:12px;color:#555;font-weight:500;">Modelo</div>
+                        <div id="ft_modelo" style="font-size:16px;font-weight:600;color:#111;"></div>
+                      </div>
+
+                      <div style="border-bottom:1px solid rgba(0,0,0,.05);padding-bottom:10px;">
+                        <div style="font-size:12px;color:#555;font-weight:500;">Combustible</div>
+                        <div id="ft_comb" style="font-size:16px;font-weight:600;color:#111;"></div>
+                      </div>
+
+                      <div style="border-bottom:1px solid rgba(0,0,0,.05);padding-bottom:10px;">
+                        <div style="font-size:12px;color:#555;font-weight:500;">Valoración (según años de uso)</div>
+                        <div id="ft_valor_ajustado" style="font-size:16px;font-weight:600;color:#111;"></div>
+                      </div>
+
+                      <div style="border-bottom:1px solid rgba(0,0,0,.05);padding-bottom:10px;">
+                        <div style="font-size:12px;color:#555;font-weight:500;">Valor base 2026 (€)</div>
+                        <div id="ft_valor_base" style="font-size:16px;font-weight:600;color:#111;"></div>
+                      </div>
+
+                      <div>
+                        <div style="font-size:12px;color:#555;font-weight:500;">Fecha primera matriculación</div>
+                        <div id="ft_fecha" style="font-size:16px;font-weight:600;color:#111;"></div>
+                      </div>
+
+                    </div>
+
+                    <!-- COLUMNA DERECHA -->
+                    <div style="display:grid;gap:12px;">
+
+                      <div style="border-bottom:1px solid rgba(0,0,0,.05);padding-bottom:10px;">
+                        <div style="font-size:12px;color:#555;font-weight:500;">Potencia (kW)</div>
+                        <div id="ft_kw" style="font-size:16px;font-weight:600;color:#111;"></div>
+                      </div>
+
+                      <div style="border-bottom:1px solid rgba(0,0,0,.05);padding-bottom:10px;">
+                        <div style="font-size:12px;color:#555;font-weight:500;">Potencia (CV)</div>
+                        <div id="ft_cv" style="font-size:16px;font-weight:600;color:#111;"></div>
+                      </div>
+
+                      <div style="border-bottom:1px solid rgba(0,0,0,.05);padding-bottom:10px;">
+                        <div style="font-size:12px;color:#555;font-weight:500;">Potencia fiscal (CVF)</div>
+                        <div id="ft_cvf" style="font-size:16px;font-weight:600;color:#111;"></div>
+                      </div>
+
+                      <div style="border-bottom:1px solid rgba(0,0,0,.05);padding-bottom:10px;">
+                        <div style="font-size:12px;color:#555;font-weight:500;">Cilindrada (cc)</div>
+                        <div id="ft_cc" style="font-size:16px;font-weight:600;color:#111;"></div>
+                      </div>
+
+                      <div style="border-bottom:1px solid rgba(0,0,0,.05);padding-bottom:10px;">
+                        <div style="font-size:12px;color:#555;font-weight:500;">Cilindros</div>
+                        <div id="ft_cil" style="font-size:16px;font-weight:600;color:#111;"></div>
+                      </div>
+
+                      <div style="border-bottom:1px solid rgba(0,0,0,.05);padding-bottom:10px;">
+                        <div style="font-size:12px;color:#555;font-weight:500;">Periodo comercial</div>
+                        <div id="ft_periodo" style="font-size:16px;font-weight:600;color:#111;"></div>
+                      </div>
+
+                      <div>
+                        <div style="font-size:12px;color:#555;font-weight:500;">Años de uso / % aplicado</div>
+                        <div id="ft_uso_pct" style="font-size:16px;font-weight:600;color:#111;"></div>
+                      </div>
+
+                    </div>
+
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+        
+
+        <!-- ===================== -->
+        <!-- COLUMNA DERECHA -->
+        <!-- ===================== -->
+        <div style="position:sticky; top:18px; align-self:start; z-index:20;">
+
+          <!-- ====== TARJETA 1: CÁLCULO ITP ====== -->
+          <div style="border:1px solid #e8ecf6;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.10);background:#fff;">
+            <div style="padding:16px 16px 12px 16px;text-align:center;font-weight:900;color:#5d327a;font-size:18px;">
+              Cálculo ITP
+            </div>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;gap:14px;padding:10px 16px;border-top:1px solid #eef1fb;font-size:14px;color:#5d327a;">
+                <div style="opacity:.9;">Valoración tablas Hacienda</div>
+                <div id="itp_valoracion_inicial" style="font-weight:800;white-space:nowrap;">—</div>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;gap:14px;padding:10px 16px;border-top:1px solid #eef1fb;font-size:14px;color:#5d327a;">
+                <div style="opacity:.9;">Porcentaje depreciación</div>
+                <div id="itp_factor" style="font-weight:800;white-space:nowrap;">—</div>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;gap:14px;padding:10px 16px;border-top:1px solid #eef1fb;font-size:14px;color:#5d327a;">
+                <div style="opacity:.9;">Valor fiscal</div>
+                <div id="itp_base" style="font-weight:800;white-space:nowrap;">—</div>
+              </div>
+
+              <div style="display:flex;justify-content:space-between;gap:14px;padding:12px 16px;border-top:1px solid #eef1fb;font-size:14px;display: none;color:#5d327a;">
+                <div style="font-weight:900;">
+                  ITP
+                  <span style="display:inline-flex;align-items:center;justify-content:center;padding:2px 8px;border-radius:999px;background:rgba(74,53,132,.14);
+color:#5d327a;font-weight:900;font-size:12px;margin-left:8px;white-space:nowrap;">
+                    <span id="itp_tipo">—</span>
+                  </span>
+                </div>
+                <div id="itp_cuota" style="font-weight:900;white-space:nowrap;">—</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ====== TARJETA 2: COSTE DEL TRÁMITE ====== -->
+          <div style="margin-top:14px;border:1px solid #e8ecf6;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.10);background:#fff;">
+            <div style="padding:16px 16px 12px 16px;text-align:center;font-weight:900;color:#5d327a;font-size:18px;">
+              Coste del trámite
+            </div>
+
+            <!-- ITP -->
+            <div style="display:flex;justify-content:space-between;gap:14px;padding:10px 16px;border-top:1px solid #eef1fb;font-size:14px;display: none;color:#5d327a;">
+              <div style="opacity:.9;">
+                ITP
+                <span style="display:inline-flex;align-items:center;justify-content:center;padding:2px 8px;border-radius:999px;background:rgba(74,53,132,.14);
+color:#5d327a;font-weight:900;font-size:12px;margin-left:8px;white-space:nowrap;">
+                  <span id="coste_itp_tipo">—</span>
+                </span>
+              </div>
+              <div id="coste_itp" style="font-weight:800;white-space:nowrap;">—</div>
+            </div>
+
+            <!-- Tasas DGT -->
+            <div style="padding:10px 16px;display: none;border-top:1px solid #eef1fb;">
+              <div style="display:flex;justify-content:space-between;gap:14px;font-size:14px;color:#5d327a;">
+                <div style="opacity:.9;">Tasas DGT</div>
+                <div id="coste_tasas_dgt_total" style="font-weight:800;white-space:nowrap;">61,45 €</div>
+              </div>
+
+              <div style="margin-top:6px;display:grid;gap:4px;font-size:12px;color:#5d327a;opacity:.75;">
+                <div style="display:flex;justify-content:space-between;gap:12px;">
+                  <span>Transferencia de vehículo</span>
+                  <span id="coste_tasa_transferencia">55,70 €</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;gap:12px;">
+                  <span>Colegio Gestores</span>
+                  <span id="coste_colegio_gestores">5,75 €</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Gastos fuera CYL -->
+            <div style="display:flex;justify-content:space-between;gap:14px;padding:10px 16px;border-top:1px solid #eef1fb;font-size:14px;display: none;color:#5d327a;">
+              <div style="opacity:.9;">Gastos fuera CYL</div>
+              <div id="itp_gastos_fuera_cyl" style="font-weight:800;white-space:nowrap;">0,00€</div>
+            </div>
+
+            <!-- Gestión Hervas -->
+            <div style="display:flex;justify-content:space-between;gap:14px;padding:10px 16px;border-top:1px solid #eef1fb;font-size:14px;display: none;color:#5d327a;">
+              <div style="opacity:.9;">Gestión Hervas</div>
+              <div id="itp_gestion_hervas" style="font-weight:800;white-space:nowrap;">—</div>
+            </div>
+
+            <!-- IVA -->
+            <div style="display:flex;justify-content:space-between;gap:14px;padding:10px 16px;border-top:1px solid #eef1fb;font-size:14px;display: none;color:#5d327a;">
+              <div style="opacity:.9;">IVA (21%)</div>
+              <div id="itp_iva_gestion_hervas" style="font-weight:800;white-space:nowrap;">—</div>
+            </div>
+
+            <!-- TOTAL -->
+            <div style="border-top:1px solid #eef1fb;padding:12px 16px 16px 16px;">
+  <div style="display:flex;justify-content:space-between;gap:14px;font-weight:900;color:#5d327a;font-size:16px;">
+    <div>Total</div>
+    <div id="itp_total" style="font-weight:900;white-space:nowrap;">—</div>
+  </div>
+</div>
+          </div>
+
+          <!-- 🔽 NUEVO APARTADO (INTELIGENTE) -->
+          <div style="margin-top:14px;border:1px solid #e8ecf6;border-radius:18px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.10);background:#fff;">
+            <div style="padding:14px 14px 12px 14px;">
+              <div style="font-weight:900;color:#5d327a;font-size:16px;line-height:1.2;">
+                Datos necesarios para calcular el presupuesto:
+              </div>
+
+              <div style="margin-top:10px;display:grid;gap:8px;font-size:14px;color:#5d327a;">
+
+               <div style="display:flex;align-items:center;gap:10px;">
+                  <span id="need_fecha_icon" style="width:18px;display:inline-flex;justify-content:center;font-weight:900;">✗</span>
+                  <span>Fecha de matriculación</span>
+                </div>
+
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span id="need_modelo_icon" style="width:18px;display:inline-flex;justify-content:center;font-weight:900;">✗</span>
+                  <span>Modelo</span>
+                </div>
+
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span id="need_prov_icon" style="width:18px;display:inline-flex;justify-content:center;font-weight:900;">✗</span>
+                  <span>Provincia del comprador</span>
+                </div>
+
+              </div>
+            </div>
+          </div>
+
+        </div><!-- /col derecha -->
+
+      </div><!-- /grid padre -->
+      <div style="border:1px solid #e8ecf6;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.06);margin-bottom:14px;">
+  <div style="background:#5d327a;color:#fff;padding:12px 14px;font-weight:800;display:flex;align-items:center;gap:10px;">
+
+    <!-- ICONO INTERCAMBIO -->
+    <span style="
+      width:28px;
+      height:28px;
+      border-radius:999px;
+      background:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex:0 0 auto;
+    ">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="25" height="25" fill="none" style="display:block;">
+        <path d="M7 7h11" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M16 5l2 2-2 2" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M17 17H6" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8 15l-2 2 2 2" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </span>
+
+    <span>Datos del trámite</span>
+  </div>
+
+  <div style="padding:14px;">
+    <div>
+      <label style="font-weight:600">Tipo de gestión</label><br>
+      <select
+  id="tipoGestion"
+  disabled
+  style="width:100%;padding:12px;border-radius:10px;border:1px solid #d0d0d0;box-sizing:border-box;background:#f5f5f5;cursor:not-allowed"
+>
+  <option value="TRANSFERENCIA TURISMO TR1">TRANSFERENCIA TURISMO TR1</option>
+  <option value="TRANSFERENCIA MOTO TR4">TRANSFERENCIA MOTO TR4</option>
+</select>
+    </div>
+
+    <!-- Casos concretos -->
+    <div style="margin-top:12px">
+      <label style="font-weight:600">Casos concretos</label><br>
+      <select
+        id="casosConcretos"
+        disabled
+        style="width:100%;padding:12px;border-radius:10px;border:1px solid #d0d0d0;box-sizing:border-box"
+      >
+        <option value="NINGUNO">NINGUNO</option>
+        <option value="DIVORCIO">DIVORCIO</option>
+        <option value="MENOR (COMPRADOR)">MENOR (COMPRADOR)</option>
+        <option value="MENOR (VENDEDOR)">MENOR (VENDEDOR)</option>
+        <option value="INCAPACIDAD (COMPRADOR)">INCAPACIDAD (COMPRADOR)</option>
+        <option value="INCAPACIDAD (VENDEDOR)">INCAPACIDAD (VENDEDOR)</option>
+      </select>
+    </div>
+
+
+
+    <!-- Sexo -->
+    <div style="margin-top:12px">
+      <label style="font-weight:600">Sexo Comprador<span style="color:#d00;">*</span></label><br>
+      <select
+        id="sexo"
+        style="width:100%;padding:12px;border-radius:10px;border:1px solid #d0d0d0;box-sizing:border-box"
+      >
+        <option value="">SELECCIONA…</option>
+        <option value="HOMBRE">HOMBRE</option>
+        <option value="MUJER">MUJER</option>
+        <option value="SOCIEDAD">SOCIEDAD</option>
+      </select>
+    </div>
+
+    <!-- Sexo vendedor -->
+    <div style="margin-top:12px">
+      <label style="font-weight:600">Sexo vendedor<span style="color:#d00;">*</span></label><br>
+      <select
+        id="sexoVendedor"
+        style="width:100%;padding:12px;border-radius:10px;border:1px solid #d0d0d0;box-sizing:border-box"
+      >
+        <option value="">SELECCIONA…</option>
+        <option value="HOMBRE">HOMBRE</option>
+        <option value="MUJER">MUJER</option>
+        <option value="SOCIEDAD">SOCIEDAD</option>
+      </select>
+    </div>
+
+    <!-- ¿Es autónomo? Vendedor -->
+    <div id="wrapAutonomoVendedor" style="margin-top:12px">
+      <label style="font-weight:600">
+        <input
+          type="checkbox"
+          id="autonomoVendedor"
+          style="margin-right:8px;transform:scale(1.2)"
+        />
+        ¿Es autónomo? Vendedor
+      </label>
+    </div>
+
+    <!-- Provincia comprador -->
+    <div id="wrapProvinciaComprador" style="margin-top:12px">
+      <label style="font-weight:600">Provincia comprador<span style="color:#d00;">*</span></label><br>
+      <select
+        id="provinciaComprador"
+        style="width:100%;padding:12px;border-radius:10px;border:1px solid #d0d0d0;box-sizing:border-box"
+      >
+        <option value="">SELECCIONA PROVINCIA…</option>
+        <option value="A CORUÑA">A CORUÑA</option>
+        <option value="ÁLAVA / ARABA">ÁLAVA / ARABA</option>
+        <option value="ALBACETE">ALBACETE</option>
+        <option value="ALICANTE / ALACANT">ALICANTE / ALACANT</option>
+        <option value="ALMERÍA">ALMERÍA</option>
+        <option value="ASTURIAS">ASTURIAS</option>
+        <option value="ÁVILA">ÁVILA</option>
+        <option value="BADAJOZ">BADAJOZ</option>
+        <option value="BARCELONA">BARCELONA</option>
+        <option value="BURGOS">BURGOS</option>
+        <option value="CÁCERES">CÁCERES</option>
+        <option value="CÁDIZ">CÁDIZ</option>
+        <option value="CANTABRIA">CANTABRIA</option>
+        <option value="CASTELLÓN / CASTELLÓ">CASTELLÓN / CASTELLÓ</option>
+        <option value="CEUTA">CEUTA</option>
+        <option value="CIUDAD REAL">CIUDAD REAL</option>
+        <option value="CÓRDOBA">CÓRDOBA</option>
+        <option value="CUENCA">CUENCA</option>
+        <option value="GIPUZKOA">GIPUZKOA</option>
+        <option value="GIRONA">GIRONA</option>
+        <option value="GRANADA">GRANADA</option>
+        <option value="GUADALAJARA">GUADALAJARA</option>
+        <option value="HUELVA">HUELVA</option>
+        <option value="HUESCA">HUESCA</option>
+        <option value="ISLAS BALEARES / ILLES BALARS">ISLAS BALEARES / ILLES BALARS</option>
+        <option value="JAÉN">JAÉN</option>
+        <option value="LA RIOJA">LA RIOJA</option>
+        <option value="LAS PALMAS">LAS PALMAS</option>
+        <option value="LEÓN">LEÓN</option>
+        <option value="LLEIDA">LLEIDA</option>
+        <option value="LUGO">LUGO</option>
+        <option value="MADRID">MADRID</option>
+        <option value="MÁLAGA">MÁLAGA</option>
+        <option value="MELILLA">MELILLA</option>
+        <option value="MURCIA">MURCIA</option>
+        <option value="NAVARRA">NAVARRA</option>
+        <option value="OURENSE">OURENSE</option>
+        <option value="PALENCIA">PALENCIA</option>
+        <option value="PONTEVEDRA">PONTEVEDRA</option>
+        <option value="SALAMANCA">SALAMANCA</option>
+        <option value="SANTA CRUZ DE TENERIFE">SANTA CRUZ DE TENERIFE</option>
+        <option value="SEGOVIA">SEGOVIA</option>
+        <option value="SEVILLA">SEVILLA</option>
+        <option value="SORIA">SORIA</option>
+        <option value="TARRAGONA">TARRAGONA</option>
+        <option value="TERUEL">TERUEL</option>
+        <option value="TOLEDO">TOLEDO</option>
+        <option value="VALENCIA / VALÈNCIA">VALENCIA / VALÈNCIA</option>
+        <option value="VALLADOLID">VALLADOLID</option>
+        <option value="VIZCAYA / BIZKAIA">VIZCAYA / BIZKAIA</option>
+        <option value="ZAMORA">ZAMORA</option>
+        <option value="ZARAGOZA">ZARAGOZA</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- BOTÓN -->
+  <div id="btnWrap" style="margin-top:16px">
+    <button
+      id="btnEnviar"
+      type="button"
+      style="
+        position:relative;
+        width:100%;
+        padding:14px 16px;
+        border-radius:12px;
+        border:0;
+        font-weight:700;
+        color:#fff;
+        cursor:pointer;
+        background:#5d327a;
+        overflow:hidden;
+      "
+    >
+      <div
+        id="btnProgress"
+        style="
+          position:absolute;
+          top:0;
+          left:0;
+          height:100%;
+          width:0%;
+          background:rgba(255,255,255,0.35);
+          transition:width 0.25s linear;
+          z-index:1;
+        "
+      ></div>
+
+      <span id="btnText" style="position:relative;z-index:2">
+        Enviar selección
+      </span>
+    </button>
+
+    <div id="msg" style="margin-top:10px;font-size:13px"></div>
+  </div>
+</div>
+    </div><!-- /cuerpo tarjeta -->
+  </div><!-- /tarjeta -->
+</div><!-- /fondo -->
+
+<!-- SUBTARJETA 2: DATOS DEL TRÁMITE (la dejaste fuera del grid en tu código original; la dejo tal cual) -->
+
+
+<!-- DATE PICKER MODAL (todo inline) -->
+<div
+  id="fechaOverlay"
+  style="
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.35);
+    z-index:999999;
+  "
+></div>
+
+<div
+  id="fechaModal"
+  style="
+    display:none;
+    position:fixed;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    width:min(420px, calc(100vw - 24px));
+    background:#fff;
+    border-radius:14px;
+    box-shadow:0 18px 50px rgba(0,0,0,.25);
+    z-index:1000000;
+    overflow:hidden;
+  "
+>
+  <!-- header -->
+  <div
+    style="
+      background:#5d327a;
+      color:#fff;
+      padding:12px 14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    "
+  >
+    <div style="font-weight:700" id="fechaModalTitle">Selecciona año</div>
+    <button
+      id="fechaClose"
+      type="button"
+      style="
+        border:0;
+        background:rgba(255,255,255,0.15);
+        color:#fff;
+        width:34px;
+        height:30px;
+        border-radius:8px;
+        cursor:pointer;
+        font-weight:700;
+      "
+    >✕</button>
+  </div>
+
+  <!-- body -->
+  <div style="padding:12px 12px 10px 12px">
+    <!-- top controls -->
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px">
+      <button
+        id="fechaBack"
+        type="button"
+        style="
+          display:none;
+          border:1px solid #e6e6e6;
+          background:#fff;
+          padding:8px 10px;
+          border-radius:10px;
+          cursor:pointer;
+          font-weight:700;
+          color:#5d327a;
+        "
+      >←</button>
+
+      <div id="fechaRangeLabel" style="font-weight:700;color:#5d327a;flex:1;text-align:center"></div>
+
+      <div style="display:flex;gap:8px">
+        <button
+          id="fechaPrev"
+          type="button"
+          style="
+            border:1px solid #e6e6e6;
+            background:#fff;
+            width:40px;
+            height:36px;
+            border-radius:10px;
+            cursor:pointer;
+            font-weight:900;
+            color:#5d327a;
+          "
+        >‹</button>
+        <button
+          id="fechaNext"
+          type="button"
+          style="
+            border:1px solid #e6e6e6;
+            background:#fff;
+            width:40px;
+            height:36px;
+            border-radius:10px;
+            cursor:pointer;
+            font-weight:900;
+            color:#5d327a;
+          "
+        >›</button>
+      </div>
+    </div>
+
+    <!-- grid -->
+    <div id="fechaGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px"></div>
+
+    <!-- calendar -->
+    <div id="fechaCalendar" style="display:none;margin-top:10px">
+      <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:6px 0 8px 0">
+        <div style="text-align:center;font-size:12px;font-weight:700;color:#667">LU</div>
+        <div style="text-align:center;font-size:12px;font-weight:700;color:#667">MA</div>
+        <div style="text-align:center;font-size:12px;font-weight:700;color:#667">MI</div>
+        <div style="text-align:center;font-size:12px;font-weight:700;color:#667">JU</div>
+        <div style="text-align:center;font-size:12px;font-weight:700;color:#667">VI</div>
+        <div style="text-align:center;font-size:12px;font-weight:700;color:#667">SA</div>
+        <div style="text-align:center;font-size:12px;font-weight:700;color:#667">DO</div>
+      </div>
+      <div id="fechaDays" style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px"></div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+document.oncontextmenu = function(){return false;}
+  // ✅ PON ESTO LO PRIMERO DE TODO
+  const restBase = "https://bitrix-proxy.twilight-sound-7559.workers.dev/api/bitrix/";
+  
+  // ============================
+// SPA: registrar presupuesto calculado (Smart Process) - entityTypeId 1264
+// ============================
+const SPA_ENTITY_TYPE_ID = 1264;
+
+// anti-spam
+let _spaTimer = null;
+let _lastSpaHash = null;
+
+// helpers
+function safe(v, fallback = "—") {
+  const s = (v ?? "").toString().trim();
+  return s ? s : fallback;
+}
+function numStr(v) {
+  return (v ?? "").toString().trim();
+}
+function buildSpaHash(payload) {
+  // hash simple para no duplicar cuando el presupuesto no cambia
+  return JSON.stringify(payload);
+}
+
+async function crearItemSPAPresupuesto(fields) {
+  const url = restBase + "crm.item.add.json";
+  const p = new URLSearchParams();
+
+  p.set("entityTypeId", String(SPA_ENTITY_TYPE_ID));
+
+  // fields[XXX]=YYY
+  for (const [k, v] of Object.entries(fields)) {
+    p.set(`fields[${k}]`, v);
+  }
+
+  const r = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: p.toString()
+  });
+
+  const j = await r.json();
+  if (j.error) throw new Error(j.error_description || j.error);
+
+  return j.result?.item?.id || j.result;
+}
+// ============================
+// AUTO-CREAR ITEM SPA CUANDO CAMBIA EL PRESUPUESTO
+// ============================
+
+// Ajusta estos IDs/códigos a tus campos reales del Smart Process (SPA 1264)
+function buildSpaFieldsFromUI() {
+  // Ojo: aquí leo del DOM (textContent). Cambia IDs si lo necesitas.
+  const valoracion = (document.getElementById("itp_valoracion_inicial")?.textContent || "").trim();
+  const factor     = (document.getElementById("itp_factor")?.textContent || "").trim();
+  const base       = (document.getElementById("itp_base")?.textContent || "").trim();
+  const cuota      = (document.getElementById("itp_cuota")?.textContent || "").trim();
+  const total      = (document.getElementById("itp_total")?.textContent || "").trim();
+  const tipoITP    = (document.getElementById("itp_tipo")?.textContent || "").trim();
+
+  // Inputs
+  const telefono = (document.getElementById("telefonoContacto")?.value || "").trim();
+  const email    = (document.getElementById("emailContacto")?.value || "").trim();
+  const matricula= (document.getElementById("matriculaVehiculo")?.value || "").trim();
+  const provincia= (document.getElementById("provinciaComprador")?.value || "").trim();
+
+  // Esto lo usas mucho en el código, así que lo dejamos:
+  const fecha = (typeof fechaISO !== "undefined" ? (fechaISO || "") : "");
+
+  // Modelo: usa tu función global si existe
+  const modeloTxt =
+    (document.getElementById("ft_modelo")?.textContent || "").trim() ||
+    (document.getElementById("modeloInput")?.value || "").trim() ||
+    (document.getElementById("modeloManual")?.value || "").trim();
+
+  // 👉 IMPORTANTE: aquí tienes que poner los códigos reales de campos del SPA
+  return {
+    // Ejemplo "TITLE"
+    TITLE: `Presupuesto transferencia ${matricula || ""}`.trim(),
+
+    // Ejemplos de campos custom (cámbialos por los tuyos)
+    // UF_CRM_XXXXX: valoracion,
+    // UF_CRM_YYYYY: factor,
+    // UF_CRM_ZZZZZ: base,
+    // UF_CRM_AAAAA: cuota,
+    // UF_CRM_BBBBB: total,
+    // UF_CRM_CCCCC: tipoITP,
+    // UF_CRM_DDDDD: provincia,
+    // UF_CRM_EEEEE: fecha,
+    // UF_CRM_FFFFF: modeloTxt,
+    // UF_CRM_GGGGG: telefono,
+    // UF_CRM_HHHHH: email,
+
+    // Para que no falle si todavía no mapeas campos:
+    COMMENTS: `Valoración: ${valoracion}\nFactor: ${factor}\nBase: ${base}\nITP: ${cuota} (${tipoITP})\nTotal: ${total}\nProvincia: ${provincia}\nFecha: ${fecha}\nModelo: ${modeloTxt}\nTel: ${telefono}\nEmail: ${email}`
+  };
+}
+
+// Decide si ya hay datos suficientes para “dar por bueno” el presupuesto
+function okParaCrearPresupuesto() {
+  // Reutiliza tu validación existente si quieres:
+
+  try {
+    const tieneContacto = (typeof contactoOkParaCalculos === "function") ? contactoOkParaCalculos() : true;
+    const tieneModelo   = (typeof modeloOkGlobal === "function") ? modeloOkGlobal() : true;
+
+    const provincia = (document.getElementById("provinciaComprador")?.value || "").trim();
+    const total     = (document.getElementById("itp_total")?.textContent || "").trim();
+
+    return !!provincia && !!total && !!tieneContacto && !!tieneModelo;
+  } catch (e) {
+    return false;
+  }
+}
+
+// Debounce + evitar duplicados por mismo “presupuesto”
+function programarCreacionSPAPresupuesto() {
+  if (!okParaCrearPresupuesto()) return;
+
+  const fields = buildSpaFieldsFromUI();
+
+
+
+  const hash = buildSpaHash(fields);
+
+  if (hash === _lastSpaHash) return; // mismo presupuesto => no crear otra vez
+  _lastSpaHash = hash;
+
+  clearTimeout(_spaTimer);
+  _spaTimer = setTimeout(async () => {
+    try {
+      console.log("🧾 Creando item SPA (presupuesto) con fields:", fields);
+
+      const itemId = await crearItemSPAPresupuesto(fields); 
+      
+      console.log("✅ Item SPA creado OK. ID:", itemId);
+    } catch (err) {
+      console.error("❌ Error creando item SPA (presupuesto):", err);
+    }
+  }, 900); // ajusta el debounce a tu gusto
+}
+
+
+  // ✅ FORZAR ETAPA DEL LEAD (por si Bitrix ignora STATUS_ID en el add)
+async function forceLeadStage(leadId, statusId) {
+  const url = restBase + "crm.lead.update.json";
+  const p = new URLSearchParams();
+  p.set("id", leadId);
+  p.set("fields[STATUS_ID]", statusId);
+
+  const r = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: p.toString()
+  });
+
+  const j = await r.json();
+  console.log("forceLeadStage:", j);
+  if (j.error) throw new Error(j.error_description || j.error);
+  return true;
+}
+async function moveDealStage(dealId, stageId) {
+  const url = restBase + "crm.deal.update.json";
+  const p = new URLSearchParams();
+  p.set("id", dealId);
+  p.set("fields[STAGE_ID]", stageId);
+
+  const r = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: p.toString()
+  });
+
+  const j = await r.json();
+  console.log("moveDealStage:", j);
+  if (j.error) throw new Error(j.error_description || j.error);
+  return true;
+}
+
+
+    // Normaliza texto: trim + MAYUS + sin acentos
+// Normaliza texto: trim + MAYUS + sin acentos, PERO conserva la Ñ
+function normTxt(s){
+  return (s ?? "")
+    .toString()
+    .trim()
+    .toUpperCase()
+    // proteger Ñ antes de normalizar
+    .replace(/Ñ/g, "__ENYE__")
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    // restaurar Ñ
+    .replace(/__ENYE__/g, "Ñ");
+}
+const chkModeloNoLista = document.getElementById("modeloNoLista");
+const modeloNoListaInfo = document.getElementById("modeloNoListaInfo");
+const wrapModeloManual = document.getElementById("wrapModeloManual");
+
+const modeloManualEl = document.getElementById("modeloManual");
+const ccManualEl     = document.getElementById("ccManual");
+const cvfManualEl    = document.getElementById("cvfManual");
+const kwManualEl     = document.getElementById("kwManual");
+
+function modoManualActivo(){
+  return !!document.getElementById("modeloNoLista")?.checked;
+}
+function manualOk(){
+  if (!modoManualActivo()) return false;
+
+  const m  = (modeloManualEl?.value || "").trim();
+  const cc = (ccManualEl?.value || "").trim();
+  const cvf= (cvfManualEl?.value || "").trim();
+  const kw = (kwManualEl?.value || "").trim();
+
+  return !!m && !!cc && !!cvf && !!kw;
+}
+const tg = getTipoGestionAuto();
+
+function modeloOkGlobal(){
+  const tipo = getTipoVehiculoSeleccionado();
+  if (tipo === "MOTO") {
+    return !!(modeloInput?.value || "").trim();
+  }
+  return (!!(modeloSeleccionado && modeloSeleccionado.nombre)) || manualOk();
+}
+
+
+function toggleModeloManual(){
+  const on = modoManualActivo();
+
+  // mostrar/ocultar
+  if (modeloNoListaInfo) modeloNoListaInfo.style.display = on ? "block" : "none";
+  if (wrapModeloManual)  wrapModeloManual.style.display  = on ? "block" : "none";
+  
+  // ✅ activar/desactivar inputs manuales
+if (modeloManualEl) modeloManualEl.disabled = !on;
+if (ccManualEl)     ccManualEl.disabled     = !on;
+if (cvfManualEl)    cvfManualEl.disabled    = !on;
+if (kwManualEl)     kwManualEl.disabled     = !on;
+if (!on) {
+  if (modeloManualEl) modeloManualEl.value = "";
+  if (ccManualEl)     ccManualEl.value     = "";
+  if (cvfManualEl)    cvfManualEl.value    = "";
+  if (kwManualEl)     kwManualEl.value     = "";
+}
+
+  // si manual ON => bloquear selector de modelo y limpiar selección
+  if (on) {
+    modeloSeleccionado = null;         // clave
+    if (modeloInput) {
+      modeloInput.value = "";
+      modeloInput.disabled = true;
+    }
+    if (modeloList) modeloList.style.display = "none";
+    if (modeloPrev) modeloPrev.style.display = "none";
+    ocultarFicha(); // quita ficha técnica
+  } else {
+    // si manual OFF => permitir volver a seleccionar (si hay marca+comb)
+    if (marcaObj && anioMat && combSel?.value) {
+      cargarModelosFiltrados();
+    }
+  }
+
+  actualizarPresupuestoITP();
+  actualizarNecesariosPresupuesto();
+  refrescarBotonEnviar();
+  aplicarModoMarcaPorTipo();
+}
+
+chkModeloNoLista?.addEventListener("change", toggleModeloManual);
+
+  const marcaSel  = document.getElementById("marca");
+  const combSel   = document.getElementById("combustible");
+  const cilSel    = document.getElementById("cilindrada");
+const wrapComb  = document.getElementById("wrapCombustible");
+const wrapCil   = document.getElementById("wrapCilindrada");
+  const emailContacto = document.getElementById("emailContacto");
+  const matriculaVehiculo = document.getElementById("matriculaVehiculo");
+  const telefonoContacto = document.getElementById("telefonoContacto"); // <-- el id de tu input
+  
+if (telefonoContacto) {
+  if (!telefonoContacto.value) {
+    telefonoContacto.value = "+34 ";
+  }
+}
+
+const telefonoMsg = document.getElementById("telefonoMsg");
+
+function pintarValidacionTelefono(){
+  const raw = (telefonoContacto?.value || "").trim();
+
+  // vacío => no mostramos nada
+  if (!raw){
+    if (telefonoMsg) telefonoMsg.textContent = "";
+    setFieldError(telefonoContacto, false);
+    return false;
+  }
+
+  const ok = telefonoValido(raw);
+
+  if (telefonoMsg){
+    telefonoMsg.textContent = ok ? "✅ Teléfono válido" : "❌ Teléfono no válido. Ej: +34 666 63 49 34";
+    telefonoMsg.style.color = ok ? "green" : "crimson";
+  }
+  setFieldError(telefonoContacto, !ok);
+  return ok;
+}
+
+// mientras escribe: valida y refresca botón
+telefonoContacto?.addEventListener("input", () => {
+  pintarValidacionTelefono();
+  actualizarPresupuestoITP();  
+  refrescarBotonEnviar();
+});
+
+// al salir: valida (no formateo para no liarte ahora)
+telefonoContacto?.addEventListener("blur", () => {
+  pintarValidacionTelefono();
+  actualizarPresupuestoITP();  
+  refrescarBotonEnviar();
+});
+
+// Debounce para no llamar a Bitrix en cada tecla
+let phoneCheckTimer = null;
+
+async function checkContactoPorTelefonoYMostrarPreferencia(){
+  const telRaw = (telefonoContacto?.value || "").trim();
+  if (!telefonoValido(telRaw)) return;
+  // SOLO comprobamos si existe contacto, sin UI ni preferencias
+}
+
+// dispara al escribir con debounce + al salir del campo
+telefonoContacto?.addEventListener("input", () => {
+  clearTimeout(phoneCheckTimer);
+  phoneCheckTimer = setTimeout(checkContactoPorTelefonoYMostrarPreferencia, 600);
+});
+telefonoContacto?.addEventListener("blur", () => {
+  clearTimeout(phoneCheckTimer);
+  checkContactoPorTelefonoYMostrarPreferencia();
+});
+
+const MAP_CILINDRADA_MOTO_BITRIX = {
+  "HASTA_50":  "58428",
+  "50_01_75":  "58430",
+  "75_01_125": "58432",
+  "125_01_150":"58434",
+  "150_01_200":"58436",
+  "200_01_250":"58438",
+  "250_01_350":"58440",
+  "350_01_450":"58442",
+  "450_01_550":"58444",
+  "550_01_750":"58446",
+  "750_01_1000":"58448",
+  "1000_01_1200":"58450",
+  "1200_01_INF":"58452"
+};
+
+const MAP_CILINDRADA_MOTO_LEAD_BITRIX = {
+  "HASTA_50":   "58454",
+  "50_01_75":   "58456",
+  "75_01_125":  "58458",
+  "125_01_150": "58460",
+  "150_01_200": "58462",
+  "200_01_250": "58464",
+  "250_01_350": "58466",
+  "350_01_450": "58468",
+  "450_01_550": "58470",
+  "550_01_750": "58472",
+  "750_01_1000":"58474",
+  "1000_01_1200":"58476",
+  "1200_01_INF":"58478"
+};
+
+// ✅ Valor Hacienda Moto 2026 por TRAMO (según el value del <select>)
+const MAP_VALOR_MOTO_2026_TRAMO = {
+  "HASTA_50":     950,
+  "50_01_75":     1150,
+  "75_01_125":    1600,
+  "125_01_150":   1700,
+  "150_01_200":   1900,
+  "200_01_250":   2250,
+  "250_01_350":   3100,
+  "350_01_450":   3800,
+  "450_01_550":   4150,
+  "550_01_750":   6700,
+  "750_01_1000":  10000,
+  "1000_01_1200": 12550,
+  "1200_01_INF":  15500
+};
+// ====== MAPA tipo de gestión (texto) -> ID Bitrix ======
+const MAP_TIPO_GESTION_BITRIX = {
+  "NOTIFICACION NOT": "1714",
+
+  "HERENCIA VEHICULO": "31856",
+  "HERENCIA AGRICOLA": "16092",
+
+  "TRANSFERENCIA TURISMO TR1": "1712",
+  "TRANSFERENCIA FURGONETA TR2": "16786",
+  "TRANSFERENCIA CAMION TR3": "16788",
+  "TRANSFERENCIA MOTO TR4": "16790",
+  "TRANSFERENCIA CICLOMOTOR TR5": "16792",
+  "TRANSFERENCIA AGRICOLA TR6": "15438",
+  "TRANSFERENCIA OTROS TR7": "16794"
+};
+// ====== MAPA casos concretos (texto) -> ID Bitrix ======
+const MAP_CASOS_CONCRETOS_BITRIX = {
+  "NINGUNO": "34274",
+  "DIVORCIO": "34276",
+  "MENOR (COMPRADOR)": "34278",
+  "MENOR (VENDEDOR)": "34280",
+  "INCAPACIDAD (COMPRADOR)": "34394",
+  "INCAPACIDAD (VENDEDOR)": "34402"
+};
+
+
+
+// ====== MAPA sexo (texto) -> ID Bitrix ======
+const MAP_SEXO_BITRIX = {
+  "HOMBRE": "14272",
+  "MUJER": "14274",
+  "SOCIEDAD": "14276"
+};
+
+// ====== MAPA sexo vendedor (texto) -> ID Bitrix ======
+const MAP_SEXO_VENDEDOR_BITRIX = {
+  "HOMBRE": "14278",
+  "MUJER": "14280",
+  "SOCIEDAD": "14282"
+};
+
+// ====== MAPA liquidación impuesto transmisiones (texto) -> ID Bitrix ======
+const MAP_LIQ_IMP_TRANS_BITRIX = {
+  "CONTRATO": "41064",
+  "TABLAS": "41066"
+};
+
+
+// ====== MAPA provincia comprador (texto) -> ID Bitrix (SIN ACENTOS) ======
+const MAP_PROVINCIA_COMPRADOR_BITRIX = {
+  "A CORUÑA": "13296",
+  "ALAVA / ARABA": "13298",
+  "ALBACETE": "13300",
+  "ALICANTE / ALACANT": "13302",
+  "ALMERIA": "13304",
+  "ASTURIAS": "13306",
+  "AVILA": "13308",
+  "BADAJOZ": "13310",
+  "BARCELONA": "13314",
+  "BURGOS": "13316",
+  "CACERES": "13318",
+  "CADIZ": "13320",
+  "CANTABRIA": "13322",
+  "CASTELLON / CASTELLO": "13324",
+  "CEUTA": "13326",
+  "CIUDAD REAL": "13328",
+  "CORDOBA": "13330",
+  "CUENCA": "13332",
+  "GIPUZKOA": "13334",
+  "GIRONA": "13336",
+  "GRANADA": "13338",
+  "GUADALAJARA": "13340",
+  "HUELVA": "13342",
+  "HUESCA": "13344",
+  "ISLAS BALEARES / ILLES BALARS": "13312",
+  "JAEN": "13346",
+  "LA RIOJA": "13348",
+  "LAS PALMAS": "13350",
+  "LEON": "13352",
+  "LLEIDA": "13354",
+  "LUGO": "13356",
+  "MADRID": "13358",
+  "MALAGA": "13360",
+  "MELILLA": "13362",
+  "MURCIA": "13364",
+  "NAVARRA": "13366",
+  "OURENSE": "13368",
+  "PALENCIA": "13370",
+  "PONTEVEDRA": "13372",
+  "SALAMANCA": "13374",
+  "SANTA CRUZ DE TENERIFE": "13376",
+  "SEGOVIA": "13378",
+  "SEVILLA": "13380",
+  "SORIA": "13382",
+  "TARRAGONA": "13384",
+  "TERUEL": "13386",
+  "TOLEDO": "13388",
+  "VALENCIA / VALENCIA": "13390",
+  "VALLADOLID": "13392",
+  "VIZCAYA / BIZKAIA": "13394",
+  "ZAMORA": "13396",
+  "ZARAGOZA": "13398"
+};
+
+
+
+// ====== MAPA sexo comprador (LEAD / PROSPECTO) ======
+const MAP_SEXO_LEAD_BITRIX = {
+  "HOMBRE": "38878",
+  "MUJER": "38880",
+  "SOCIEDAD": "38882"
+};
+
+// ====== MAPA sexo vendedor (LEAD / PROSPECTO) ======
+const MAP_SEXO_VENDEDOR_LEAD_BITRIX = {
+  "HOMBRE": "38884",
+  "MUJER": "38886",
+  "SOCIEDAD": "38888"
+};
+
+const TABLA_VALOR_MOTO_2026 = [
+  { min: 0,    max: 50,   valor: 950 },
+  { min: 50.01,max: 75,   valor: 1150 },
+  { min: 75.01,max: 125,  valor: 1600 },
+  { min: 125.01,max: 150, valor: 1700 },
+  { min: 150.01,max: 200, valor: 1900 },
+  { min: 200.01,max: 250, valor: 2250 },
+  { min: 250.01,max: 350, valor: 3100 },
+  { min: 350.01,max: 450, valor: 3800 },
+  { min: 450.01,max: 550, valor: 4150 },
+  { min: 550.01,max: 750, valor: 6700 },
+  { min: 750.01,max: 1000,valor: 10000 },
+  { min: 1000.01,max: 1200,valor: 12550 },
+  { min: 1200.01,max: Infinity, valor: 15500 }
+];
+
+// ====== MAPA provincia comprador (LEAD / PROSPECTO) ======
+const MAP_PROVINCIA_LEAD_BITRIX = {
+  "A CORUÑA": "38890",
+  "ALAVA / ARABA": "38892",
+  "ALBACETE": "38894",
+  "ALICANTE / ALACANT": "38896",
+  "ALMERIA": "38898",
+  "ASTURIAS": "38900",
+  "AVILA": "38902",
+  "BADAJOZ": "38904",
+  "BARCELONA": "38906",
+  "BURGOS": "38908",
+  "CACERES": "38910",
+  "CADIZ": "38912",
+  "CANTABRIA": "38914",
+  "CASTELLON / CASTELLO": "38916",
+  "CEUTA": "38918",
+  "CIUDAD REAL": "38920",
+  "CORDOBA": "38922",
+  "CUENCA": "38924",
+  "GIPUZKOA": "38926",
+  "GIRONA": "38928",
+  "GRANADA": "38930",
+  "GUADALAJARA": "38932",
+  "HUELVA": "38934",
+  "HUESCA": "38936",
+  "ISLAS BALEARES / ILLES BALARS": "38938",
+  "JAEN": "38940",
+  "LA RIOJA": "38942",
+  "LAS PALMAS": "38944",
+  "LEON": "38946",
+  "LLEIDA": "38948",
+  "LUGO": "38950",
+  "MADRID": "38952",
+  "MALAGA": "38954",
+  "MELILLA": "38956",
+  "MURCIA": "38958",
+  "NAVARRA": "38960",
+  "OURENSE": "38962",
+  "PALENCIA": "38964",
+  "PONTEVEDRA": "38966",
+  "SALAMANCA": "38968",
+  "SANTA CRUZ DE TENERIFE": "38970",
+  "SEGOVIA": "38972",
+  "SEVILLA": "38974",
+  "SORIA": "38976",
+  "TARRAGONA": "38978",
+  "TERUEL": "38980",
+  "TOLEDO": "38982",
+  "VALENCIA / VALENCIA": "38984",
+  "VALLADOLID": "38986",
+  "VIZCAYA / BIZKAIA": "38988",
+  "ZAMORA": "38990",
+  "ZARAGOZA": "38992"
+};
+
+  // Modelo custom
+  const modeloInput = document.getElementById("modeloInput");
+  const modeloList  = document.getElementById("modeloList");
+  const modeloPrev  = document.getElementById("modeloPreview");
+
+  const fichaWrap = document.getElementById("fichaWrap");
+  const btnWrap   = document.getElementById("btnWrap");
+  const btnEnviar = document.getElementById("btnEnviar");
+  const btnText   = document.getElementById("btnText");
+  const btnProg   = document.getElementById("btnProgress");
+  const msg       = document.getElementById("msg");
+  
+  // ============================
+// MODO EDICIÓN: ?Id=123
+// ============================
+function getLeadIdFromUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const id = (params.get("Id") || params.get("id") || "").trim();
+  return /^\d+$/.test(id) ? id : null;
+}
+
+const LEAD_ID_EN_URL = getLeadIdFromUrl();
+
+// (Opcional) feedback visual para ti
+if (LEAD_ID_EN_URL) {
+  console.log("✅ Modo edición: actualizar Lead", LEAD_ID_EN_URL);
+}
+
+// ============================
+// BOTON "APAGADO" HASTA OK
+// ============================
+function normPhone(s){
+  return (s || "")
+    .trim()
+    .replace(/\s+/g,"")
+    .replace(/[-().]/g,"");
+}
+
+function telefonoValido(s){
+  let t = normPhone(s);
+
+  // Permitir 0034 como prefijo y convertirlo a +34
+  if (t.startsWith("0034")) t = "+34" + t.slice(4);
+
+  // ✅ Aceptar 9 dígitos (España) SIN prefijo
+  if (/^\d{9}$/.test(t)) return true;
+
+  // ✅ Aceptar +34 seguido de 9 dígitos
+  return /^\+34\d{9}$/.test(t);
+}
+function contactoOkParaCalculos(){
+  const tel = (telefonoContacto?.value || "").trim();
+  const email = (emailContacto?.value || "").trim().toLowerCase();
+
+  // requisito: AMBOS rellenados y válidos
+  const telOk = telefonoValido(tel);
+  const emailOk = !!email && validarEmail(email);
+
+  return telOk && emailOk;
+}
+
+
+function campoOk(id){
+  const el = document.getElementById(id);
+  if (!el) return true;
+  return !!String(el.value || "").trim();
+}
+
+function v(id){ return (document.getElementById(id)?.value || "").trim(); }
+
+function estaTodoOkParaEnviar(){
+  const tel = v("telefonoContacto");
+  const telOk = telefonoValido(tel);
+
+  return (
+    telOk &&
+    v("matriculaVehiculo") !== "" &&
+    getMarcaFinal() !== "" &&
+    !!fechaISO &&
+    (
+      getTipoVehiculoSeleccionado() === "MOTO"
+        ? v("cilindrada") !== ""
+        : v("combustible") !== ""
+    ) &&
+    modeloOkGlobal() &&
+    v("sexo") !== "" &&
+    v("sexoVendedor") !== "" &&
+    v("provinciaComprador") !== "" &&
+    v("precioContrato") !== ""
+  );
+}
+async function debugLeadStatuses(){
+  const url = restBase + "crm.status.list.json?filter[ENTITY_ID]=STATUS";
+  const r = await fetch(url);
+  const j = await r.json();
+  console.log("LEAD STATUSES:", j.result?.map(x => ({ID:x.STATUS_ID, NAME:x.NAME})));
+}
+function debugEstadoEnviar(){
+  const checks = {
+    telefono: telefonoValido(telefonoContacto?.value),
+    matricula: !!(matriculaVehiculo?.value || "").trim(),
+    marca: getMarcaFinal() !== "",
+    fechaISO: !!fechaISO,
+    combustible: !!(combSel?.value || "").trim(),
+    modeloSeleccionado: modeloOkGlobal(),
+    sexo: campoOk("sexo"),
+    sexoVendedor: campoOk("sexoVendedor"),
+    provinciaComprador: campoOk("provinciaComprador"),
+    liqImpuestoTransmisiones: campoOk("liqImpuestoTransmisiones"),
+    precioContrato: !!(document.getElementById("precioContrato")?.value || "").trim(),
+  };
+
+  console.table(checks);
+
+  const fails = Object.entries(checks).filter(([k,v]) => !v).map(([k]) => k);
+  if (fails.length) console.warn("FALTAN:", fails.join(", "));
+  return fails;
+}
+function getCilindradaSeleccionada(){
+  const tipoVeh = getTipoVehiculoSeleccionado();
+  return (tipoVeh === "MOTO")
+    ? (cilSel?.options[cilSel.selectedIndex]?.text || "—")
+    : (document.getElementById("ft_cc")?.textContent?.trim() || "—");
+}
+
+function setBotonEnvioEncendido(on){
+  btnEnviar.disabled = !on;
+
+  // efecto apagado (SIN CSS)
+  btnEnviar.style.transition = "opacity .2s ease, filter .2s ease";
+  btnEnviar.style.opacity = on ? "1" : "0.35";
+  btnEnviar.style.filter = on ? "none" : "grayscale(1)";
+  btnEnviar.style.cursor = on ? "pointer" : "not-allowed";
+}
+
+function getVal(id){
+  const el = document.getElementById(id);
+  return (el?.value || "").trim();
+}
+
+function refrescarBotonEnviar(){
+  const tel = getVal("telefonoContacto");
+  const telOk = telefonoValido(tel);
+const email = (emailContacto?.value || "").trim().toLowerCase();
+const emailOk = !!email && validarEmail(email);
+  const ok = (
+    emailOk &&
+  telOk &&
+    getVal("matriculaVehiculo") !== "" &&
+    getMarcaFinal() !== "" &&
+    !!fechaISO &&
+        (
+      getTipoVehiculoSeleccionado() === "MOTO"
+        ? getVal("cilindrada") !== ""
+        : getVal("combustible") !== ""
+    ) &&
+
+    modeloOkGlobal() &&
+    getVal("sexo") !== "" &&
+    getVal("sexoVendedor") !== "" &&
+    getVal("provinciaComprador") !== "" &&
+    getVal("precioContrato") !== ""
+  );
+
+  setBotonEnvioEncendido(ok);
+}
+
+
+
+  const ftMarca   = document.getElementById("ft_marca");
+  const ftModelo  = document.getElementById("ft_modelo");
+  const ftComb    = document.getElementById("ft_comb");
+  const ftKw      = document.getElementById("ft_kw");
+  const ftCv      = document.getElementById("ft_cv");
+  const ftCvf     = document.getElementById("ft_cvf");
+  const ftCc      = document.getElementById("ft_cc");
+  const ftCil     = document.getElementById("ft_cil");
+  const ftPeriodo = document.getElementById("ft_periodo");
+  const ftFecha   = document.getElementById("ft_fecha");
+
+  // Valor base + ajustado + uso/%
+  const ftValorAjustado = document.getElementById("ft_valor_ajustado");
+  const ftValorBase     = document.getElementById("ft_valor_base");
+  const ftUsoPct        = document.getElementById("ft_uso_pct");
+
+  // Fecha picker refs
+  const fechaInput  = document.getElementById("fechaInput");
+  const fechaOverlay= document.getElementById("fechaOverlay");
+  const fechaModal  = document.getElementById("fechaModal");
+  const fechaClose  = document.getElementById("fechaClose");
+  const fechaPrev   = document.getElementById("fechaPrev");
+  const fechaNext   = document.getElementById("fechaNext");
+  const fechaBack   = document.getElementById("fechaBack");
+  const fechaGrid   = document.getElementById("fechaGrid");
+  const fechaCal    = document.getElementById("fechaCalendar");
+  const fechaDays   = document.getElementById("fechaDays");
+  const fechaTitle  = document.getElementById("fechaModalTitle");
+  const fechaRange  = document.getElementById("fechaRangeLabel");
+
+  let CATALOGO = [];
+  let marcaObj = null;
+  let modeloSeleccionado = null;
+  
+
+
+  // Fecha seleccionada
+  let fechaISO = "";      // "YYYY-MM-DD"
+  let anioMat = null;     // año para filtrar modelos/combustibles
+
+  let fechaStep = "year"; // year | month | day
+  let yearPageStart = 2019;
+  let pickedYear = null;
+  let pickedMonth = null;
+
+  const MESES = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+  const COMBUSTIBLE_LABELS = {
+    G:"Gasolina", D:"Diésel", E:"Eléctrico", HEV:"Híbrido",
+    MHEV:"Microhíbrido", PHEV:"Híbrido enchufable",
+    FHEV:"Híbrido", S:"Gasolina", M:"Diésel y Eléctrico",
+    GLP:"Gasolina GLP", CNG:"Gasolina GNC", H2:"Hidrógeno"
+  };
+  const labelCombustible = c => COMBUSTIBLE_LABELS[c] || c;
+  
+function labelSexo(s){
+  const v = (s || "").trim().toUpperCase();
+  if (v === "HOMBRE") return "Hombre";
+  if (v === "MUJER") return "Mujer";
+  if (v === "SOCIEDAD") return "Sociedad";
+  return v || "—";
+}
+
+function labelSiNo(b){
+  return b ? "Sí" : "No";
+}
+
+function txt(id, fallback="—"){
+  const el = document.getElementById(id);
+  const t = (el?.textContent || "").trim();
+  return t || fallback;
+}
+
+
+
+  const getNum = (v, fallback="—") => (v === null || v === undefined || v === "" ? fallback : v);
+  const getKW  = m => getNum(m?.potencia_kw ?? m?.kw);
+  const getCV  = m => getNum(m?.potencia_cv ?? m?.cv);
+  const getCC = (m) => getNum(
+  m?.cilindrada_cc ??
+  m?.cilindrada ??
+  m?.cilindrada_ccm ??
+  m?.cc ??
+  m?.p1 ??          // a veces viene como P.1
+  m?.engine_cc
+);
+
+const getCil = (m) => getNum(
+  m?.num_cilindros ??
+  m?.cilindros ??
+  m?.n_cilindros ??
+  m?.engine_cylinders
+);
+
+  const getCVF = m => {
+    const v = m?.potencia_cvf ?? m?.cvf;
+    if (v === null || v === undefined || v === "") return "—";
+    const n = Number(v);
+    if (!Number.isNaN(n)) return n.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    return String(v);
+  };
+
+  const extraerAnio = v => (v ? String(v).match(/\b(19\d{2}|20\d{2})\b/)?.[1] : null);
+  const getPeriodo = m => {
+    const i = extraerAnio(m?.inicio_periodo);
+    const f = extraerAnio(m?.fin_periodo);
+    return (!i && !f) ? "—" : `${i || "?"}-${f || "0"}`;
+  };
+
+  const getValorRaw = m => {
+    let n = Number(m?.valor_2026_eur);
+    if (!n) return "";
+    if (n < 1000) n *= 1000;
+    return String(Math.round(n));
+  };
+  const getValorTxt = m => getValorRaw(m)
+    ? Number(getValorRaw(m)).toLocaleString("es-ES") + " €"
+    : "—";
+
+  function formatFechaES(iso){
+    if (!iso) return "—";
+    const [y,m,d] = iso.split("-");
+    return `${d}-${m}-${y}`;
+  }
+
+function ocultarFicha() {
+  fichaWrap.style.display = "none";
+  btnWrap.style.display = "block";
+  // 🚫 NO toques modeloSeleccionado aquí
+  refrescarBotonEnviar();
+}
+  
+  function getFechaReferenciaDepreciacion(){
+  return new Date(); // HOY
+}
+
+  /* =========================
+     VALOR AJUSTADO POR AÑOS DE USO
+  ========================= */
+
+  function porcentajePorAniosUso(anios){
+    if (anios <= 1)  return 100;
+    if (anios <= 2)  return 84;
+    if (anios <= 3)  return 67;
+    if (anios <= 4)  return 56;
+    if (anios <= 5)  return 47;
+    if (anios <= 6)  return 39;
+    if (anios <= 7)  return 34;
+    if (anios <= 8)  return 28;
+    if (anios <= 9)  return 24;
+    if (anios <= 10) return 19;
+    if (anios <= 11) return 17;
+    if (anios <= 12) return 13;
+    return 10;
+  }
+
+  function toYear(v){
+    if (v === null || v === undefined || v === "") return null;
+    const n = Number(v);
+    if (!Number.isNaN(n) && n > 1900 && n < 2100) return n;
+    const m = String(v).match(/\b(19\d{2}|20\d{2})\b/);
+    return m ? Number(m[1]) : null;
+  }
+
+  function getFechaReferencia(modelo){
+    const hoy = new Date();
+    const finY = toYear(modelo?.fin_periodo);
+    if (!finY) return hoy;
+    const ref = new Date(finY, 11, 31, 23, 59, 59);
+    return (ref > hoy) ? hoy : ref;
+  }
+
+  function calcularAniosUso(fechaIsoMat, fechaRef){
+    if (!fechaIsoMat || !fechaRef) return null;
+    const [y,m,d] = fechaIsoMat.split("-").map(n => parseInt(n,10));
+    const mat = new Date(y, m-1, d);
+    if (Number.isNaN(mat.getTime())) return null;
+    if (mat > fechaRef) return 0;
+    const ms = fechaRef.getTime() - mat.getTime();
+    return ms / (365.25 * 24 * 60 * 60 * 1000);
+  }
+
+  function getValorAjustadoRaw(modelo){
+    const baseStr = getValorRaw(modelo);
+    const base = Number(baseStr);
+    if (!base) return "";
+    if (!fechaISO) return baseStr;
+const refDate = getFechaReferenciaDepreciacion();
+const aniosUso = calcularAniosUso(fechaISO, refDate);
+    if (aniosUso === null) return baseStr;
+    const pct = porcentajePorAniosUso(aniosUso);
+    return String(Math.round(base * (pct / 100)));
+  }
+
+  function getValorAjustadoTxt(modelo){
+    const raw = getValorAjustadoRaw(modelo);
+    if (!raw) return "—";
+    return Number(raw).toLocaleString("es-ES") + " €";
+  }
+
+  function getUsoInfo(modelo){
+    if (!fechaISO) return { pctTxt: "—", pct: null, anios: null };
+    const refDate = getFechaReferenciaDepreciacion();
+    const aniosUso = calcularAniosUso(fechaISO, refDate);
+    if (aniosUso === null) return { pctTxt: "—", pct: null, anios: null };
+    const pct = porcentajePorAniosUso(aniosUso);
+    const anios1 = Math.round(aniosUso * 10) / 10;
+    const aniosTxt = anios1.toLocaleString("es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    return { pctTxt: `${aniosTxt} años · ${pct}%`, pct, anios: anios1 };
+  }
+
+  function renderFicha() {
+    if (!modeloSeleccionado) { ocultarFicha(); return; }
+
+    fichaWrap.style.display = "block";
+    btnWrap.style.display = "block";
+
+    ftMarca.textContent = getMarcaFinal() || "—";
+    ftModelo.textContent  = modeloSeleccionado.nombre;
+    ftComb.textContent    = labelCombustible(combSel.value);
+    ftKw.textContent      = getKW(modeloSeleccionado);
+    ftCv.textContent      = getCV(modeloSeleccionado);
+    ftCvf.textContent     = getCVF(modeloSeleccionado);
+    const esElectrico = (combSel.value === "E"); // según tu tabla, E = Eléctrico
+ftCc.textContent  = getCC(modeloSeleccionado) === "—" && esElectrico ? "No aplica" : getCC(modeloSeleccionado);
+ftCil.textContent = getCil(modeloSeleccionado) === "—" && esElectrico ? "No aplica" : getCil(modeloSeleccionado);
+
+    ftPeriodo.textContent = getPeriodo(modeloSeleccionado);
+
+    ftValorBase.textContent     = getValorTxt(modeloSeleccionado);
+    ftValorAjustado.textContent = getValorAjustadoTxt(modeloSeleccionado);
+    ftUsoPct.textContent        = getUsoInfo(modeloSeleccionado).pctTxt;
+
+    ftFecha.textContent  = formatFechaES(fechaISO);
+  }
+
+  async function cargarCatalogo() {
+    const res = await fetch(
+      "https://raw.githubusercontent.com/oscarcerezohervasgestion-cell/catalogos-vehiculos/main/catalogo_vehiculos_2026.json",
+      { cache: "no-store" }
+    );
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    CATALOGO = await res.json();
+    if (!Array.isArray(CATALOGO)) throw new Error("JSON inválido");
+
+    CATALOGO.forEach(m => {
+      const o = document.createElement("option");
+      o.value = m.marca;
+      o.textContent = m.marca;
+      marcaSel.appendChild(o);
+    });
+  }
+
+  /* =========================
+     FILTRO POR AÑO (anioMat)
+  ========================= */
+
+  function modeloValidoParaAnio(modelo, year){
+    if (!year) return true;
+    const ini = toYear(modelo?.inicio_periodo);
+    const fin = toYear(modelo?.fin_periodo);
+    if (!ini) return true;
+    if (year < ini) return false;
+    if (fin === null) return true;
+    return year <= fin;
+  }
+
+  function getModelosFiltrados(combCode){
+    const modelos = marcaObj?.modelos_por_combustible?.[combCode] || [];
+    return modelos.filter(m => modeloValidoParaAnio(m, anioMat));
+  }
+
+function resetCombustibleModelo(){
+  combSel.innerHTML = `<option value="">Selecciona combustible…</option>`;
+  combSel.disabled = true;
+
+  modeloInput.value = "";
+  modeloInput.disabled = true;
+  modeloList.style.display = "none";
+  modeloList.innerHTML = "";
+  modeloPrev.style.display = "none";
+
+  // ✅ aquí sí: estamos reseteando de verdad
+  modeloSeleccionado = null;
+
+  ocultarFicha();
+}
+
+
+  function cargarCombustiblesFiltrados(){
+    combSel.innerHTML = `<option value="">Selecciona combustible…</option>`;
+    combSel.disabled = true;
+
+    modeloInput.value = "";
+    modeloInput.disabled = true;
+    modeloList.style.display = "none";
+    modeloList.innerHTML = "";
+    modeloPrev.style.display = "none";
+
+    ocultarFicha();
+
+    if (!marcaObj || !anioMat) return;
+
+    const combustibles = marcaObj?.combustibles || [];
+    const validos = combustibles.filter(c => getModelosFiltrados(c).length > 0);
+
+    validos.forEach(c => combSel.add(new Option(labelCombustible(c), c)));
+    combSel.disabled = false;
+  }
+
+  function renderModeloPreview(m){
+    if (!m) { modeloPrev.style.display="none"; return; }
+
+    const uso = getUsoInfo(m);
+    const valorAdjTxt = getValorAjustadoTxt(m);
+
+    modeloPrev.innerHTML = `
+      <div style="font-weight:800;font-size:14px;margin-bottom:6px">${m.nombre}</div>
+      <div style="opacity:.9;font-size:12px;line-height:1.45">
+        <div><b>kW:</b> ${getKW(m)} &nbsp; <b>CV:</b> ${getCV(m)}</div>
+        <div><b>CVF:</b> ${getCVF(m)} &nbsp; <b>cc:</b> ${getCC(m)}</div>
+
+        <div style="margin-top:6px"><b>Periodo:</b> ${getPeriodo(m)}</div>
+
+        <div style="margin-top:6px"><b>Valor base:</b> ${getValorTxt(m)}</div>
+
+        <div style="margin-top:6px">
+          <b>Uso / %:</b> ${uso.pctTxt}
+        </div>
+
+        <div style="margin-top:6px">
+          <b>Valor ajustado:</b> ${valorAdjTxt}
+        </div>
+
+        ${!fechaISO ? `
+          <div style="margin-top:6px;opacity:.85">
+            <i>Elige fecha de matriculación para ajustar</i>
+          </div>
+        ` : ``}
+      </div>
+    `;
+    modeloPrev.style.display="block";
+  }
+
+function fmtEURfromNumber(n){
+  if (n === null || n === undefined || !Number.isFinite(n)) return "—";
+  return n.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "€";
+}
+function fmtEURfromIntString(raw){
+  if (!raw) return "—";
+  const n = Number(raw);
+  if (!Number.isFinite(n)) return "—";
+  return n.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "€";
+}
+function fmtPct(n){
+  if (n === null || n === undefined || !Number.isFinite(n)) return "—";
+  return n.toLocaleString("es-ES", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
+}
+
+// Convierte "15,23" / "15.23" / "15" / "—" => number|null
+function parseCVFtoNumber(cvfTxt){
+  if (!cvfTxt) return null;
+  const s = String(cvfTxt).trim();
+  if (!s || s === "—") return null;
+
+  // Si tiene coma, asumimos formato ES: "15.234,56"
+  if (s.includes(",")) {
+    const n = Number(s.replace(/\./g, "").replace(",", "."));
+    return Number.isFinite(n) ? n : null;
+  }
+
+  // Si NO tiene coma, asumimos punto decimal normal: "15.23" o entero "15"
+  const n = Number(s);
+  return Number.isFinite(n) ? n : null;
+}
+
+function parseEURtoNumber(txt){
+  if (!txt) return null;
+  let s = String(txt).trim();
+  if (!s) return null;
+
+  s = s.replace(/[^\d,\.]/g, "");
+
+  // Si hay coma, coma es decimal y los puntos son miles
+  if (s.includes(",")) {
+    s = s.replace(/\./g, "").replace(",", ".");
+  } else {
+    // Si no hay coma, el punto (si existe) es decimal
+    // pero si hay muchos puntos, asumimos que eran miles
+    const parts = s.split(".");
+    if (parts.length > 2) {
+      s = s.replace(/\./g, "");
+    }
+  }
+
+  const n = Number(s);
+  return Number.isFinite(n) ? n : null;
+}
+
+// cc viene como "1.998" o "1998" o "—"
+function parseCCtoNumber(ccTxt){
+  if (!ccTxt) return null;
+  const s = String(ccTxt).replace(/\D/g, ""); // solo dígitos
+  const n = Number(s);
+  return Number.isFinite(n) ? n : null;
+}
+function calcularGastosFueraCYL(provinciaTxt){
+  const p = normTxt(provinciaTxt);
+
+  const CYL = ["AVILA","BURGOS","LEON","PALENCIA","SALAMANCA","SEGOVIA","SORIA","VALLADOLID","ZAMORA"];
+  if (CYL.includes(p)) return 0;
+
+  const AND = ["SEVILLA","CADIZ","MALAGA","GRANADA","CORDOBA","HUELVA","JAEN","ALMERIA"];
+  if (AND.includes(p)) return 20.00;
+
+  if (p === "ALAVA" || p === "ALAVA / ARABA") return 26.00;
+
+  return 19.50;
+}
+
+function calcularITPProvincia(provinciaTxt, cvfNum, ccNum, aniosUso, baseFinalNum){ 
+ const p = normTxt(provinciaTxt);
+
+  /* =========================================================
+     ANDALUCÍA
+     - En tu función actual está dentro del "RESTO" como 4%
+  ========================================================= */
+  // (No bloque específico aquí; se gestiona en RESTO con TIPO_4_PCT)
+
+  /* =========================================================
+     ARAGÓN (Huesca / Teruel / Zaragoza)
+  ========================================================= */
+  const ES_ARAGON = ["HUESCA","TERUEL","ZARAGOZA"].includes(p);
+  if (ES_ARAGON) {
+    if (Number.isFinite(aniosUso) && aniosUso > 10 && Number.isFinite(ccNum) && ccNum <= 2000) {
+      if (ccNum <= 1000) return { tipoTxt: "No obligados", cuotaNum: 0 };
+      if (ccNum <= 1500) return { tipoTxt: "Cuota fija", cuotaNum: 20 };
+      return { tipoTxt: "Cuota fija", cuotaNum: 30 };
+    }
+    if (!Number.isFinite(baseFinalNum)) return { tipoTxt: "4,00%", cuotaNum: null };
+    return { tipoTxt: "4,00%", cuotaNum: baseFinalNum * 0.04 };
+  }
+
+  /* =========================================================
+     ASTURIAS
+     - En tu función actual está dentro del "RESTO" como 4%
+  ========================================================= */
+  // (No bloque específico aquí; se gestiona en RESTO con TIPO_4_PCT)
+
+  /* =========================================================
+     BALEARES
+     - En tu función actual está dentro del "RESTO" como 4%
+  ========================================================= */
+  // (No bloque específico aquí; se gestiona en RESTO con TIPO_4_PCT)
+
+  /* =========================================================
+     CANARIAS (Las Palmas / Santa Cruz de Tenerife)
+  ========================================================= */
+  const ES_CANARIAS = ["LAS PALMAS", "SANTA CRUZ DE TENERIFE"].includes(p);
+  if (ES_CANARIAS) {
+    if (Number.isFinite(aniosUso) && aniosUso > 10 && Number.isFinite(ccNum)) {
+      if (ccNum < 1000)  return { tipoTxt: "Cuota fija", cuotaNum: 40 };
+      if (ccNum <= 1500) return { tipoTxt: "Cuota fija", cuotaNum: 70 };
+      if (ccNum <= 2000) return { tipoTxt: "Cuota fija", cuotaNum: 115 };
+    }
+    if (!Number.isFinite(baseFinalNum)) return { tipoTxt: "5,50%", cuotaNum: null };
+    return { tipoTxt: "5,50%", cuotaNum: baseFinalNum * 0.055 };
+  }
+
+  /* =========================================================
+     CANTABRIA
+  ========================================================= */
+  if (p === "CANTABRIA") {
+    if (Number.isFinite(aniosUso) && aniosUso > 10 && Number.isFinite(ccNum)) {
+      if (ccNum <= 999)  return { tipoTxt: "Cuota fija", cuotaNum: 45 };
+      if (ccNum <= 1499) return { tipoTxt: "Cuota fija", cuotaNum: 60 };
+      if (ccNum <= 1999) return { tipoTxt: "Cuota fija", cuotaNum: 90 };
+    }
+    if (!Number.isFinite(baseFinalNum)) return { tipoTxt: "6,00%", cuotaNum: null };
+    return { tipoTxt: "6,00%", cuotaNum: baseFinalNum * 0.06 };
+  }
+
+  /* =========================================================
+     CASTILLA Y LEÓN (NUEVO)
+     - CVF > 15 => 8%
+     - CVF <= 15 => 5%
+  ========================================================= */
+const ES_CASTILLA_Y_LEON = [
+  "AVILA","BURGOS","LEON","PALENCIA","SALAMANCA",
+  "SEGOVIA","SORIA","VALLADOLID","ZAMORA"
+].includes(p);
+
+  if (ES_CASTILLA_Y_LEON) {
+    const pct = (cvfNum !== null && cvfNum > 15) ? 8 : 5;
+    const pctTxt = pct.toFixed(2).replace(".", ",") + "%";
+    if (!Number.isFinite(baseFinalNum)) return { tipoTxt: pctTxt, cuotaNum: null };
+    return { tipoTxt: pctTxt, cuotaNum: baseFinalNum * (pct / 100) };
+  }
+
+  /* =========================================================
+     CASTILLA-LA MANCHA + EXTREMADURA (SIEMPRE 6%)
+  ========================================================= */
+  const SIEMPRE_6_PCT = ["ALBACETE","CIUDAD REAL","CUENCA","GUADALAJARA","TOLEDO","BADAJOZ","CACERES"];
+  if (SIEMPRE_6_PCT.includes(p)) {
+    if (!Number.isFinite(baseFinalNum)) return { tipoTxt: "6,00%", cuotaNum: null };
+    return { tipoTxt: "6,00%", cuotaNum: baseFinalNum * 0.06 };
+  }
+
+  /* =========================================================
+     CATALUÑA
+  ========================================================= */
+  const ES_CATALUNA = ["BARCELONA","GIRONA","LLEIDA","TARRAGONA"].includes(p);
+  if (ES_CATALUNA) {
+    if (Number.isFinite(aniosUso) && aniosUso >= 10) {
+      if (Number.isFinite(baseFinalNum) && baseFinalNum >= 40000) {
+        return { tipoTxt: "5,00%", cuotaNum: baseFinalNum * 0.05 };
+      }
+      return { tipoTxt: "No obligados", cuotaNum: 0 };
+    }
+    if (!Number.isFinite(baseFinalNum)) return { tipoTxt: "5,00%", cuotaNum: null };
+    return { tipoTxt: "5,00%", cuotaNum: baseFinalNum * 0.05 };
+  }
+
+  /* =========================================================
+     CEUTA
+  ========================================================= */
+  if (p === "CEUTA") {
+    if (!Number.isFinite(baseFinalNum)) return { tipoTxt: "4,00%", cuotaNum: null };
+    return { tipoTxt: "4,00%", cuotaNum: baseFinalNum * 0.04 };
+  }
+
+  /* =========================================================
+     COMUNIDAD VALENCIANA
+  ========================================================= */
+  const ES_CV = ["VALENCIA / VALENCIA", "ALICANTE / ALACANT", "CASTELLON / CASTELLO"].includes(p);
+  if (ES_CV) {
+    const años = Number.isFinite(aniosUso) ? aniosUso : null;
+    const base = Number.isFinite(baseFinalNum) ? baseFinalNum : null;
+    const cc   = Number.isFinite(ccNum) ? ccNum : null;
+
+    if (años !== null && base !== null && años >= 5 && base < 20000) {
+      if (años > 12) {
+        if (cc === null) return { tipoTxt: "Cuota fija", cuotaNum: null };
+        if (cc <= 1500) return { tipoTxt: "Cuota fija", cuotaNum: 40 };
+        if (cc <= 2000) return { tipoTxt: "Cuota fija", cuotaNum: 60 };
+        return { tipoTxt: "Cuota fija", cuotaNum: 140 };
+      }
+      if (cc === null) return { tipoTxt: "Cuota fija", cuotaNum: null };
+      if (cc <= 1500) return { tipoTxt: "Cuota fija", cuotaNum: 120 };
+      if (cc <= 2000) return { tipoTxt: "Cuota fija", cuotaNum: 180 };
+      return { tipoTxt: "Cuota fija", cuotaNum: 280 };
+    }
+
+    if (años !== null && años <= 12 && cc !== null && cc > 2000 && base !== null && base >= 20000) {
+      return { tipoTxt: "8,00%", cuotaNum: base * 0.08 };
+    }
+
+    if (!Number.isFinite(baseFinalNum)) return { tipoTxt: "6,00%", cuotaNum: null };
+    return { tipoTxt: "6,00%", cuotaNum: baseFinalNum * 0.06 };
+  }
+
+  /* =========================================================
+     GALICIA
+  ========================================================= */
+  const ES_GALICIA = ["A CORUÑA","LUGO","OURENSE","PONTEVEDRA"].includes(p);
+  if (ES_GALICIA) {
+    if (Number.isFinite(aniosUso) && aniosUso >= 15 && Number.isFinite(ccNum)) {
+      if (ccNum < 1199) return { tipoTxt: "Cuota fija", cuotaNum: 22 };
+      if (ccNum >= 1200 && ccNum <= 1599) return { tipoTxt: "Cuota fija", cuotaNum: 38 };
+    }
+    if (!Number.isFinite(baseFinalNum)) return { tipoTxt: "3,00%", cuotaNum: null };
+    return { tipoTxt: "3,00%", cuotaNum: baseFinalNum * 0.03 };
+  }
+
+  /* =========================================================
+     LA RIOJA / MADRID / MELILLA / ÁLAVA / VIZCAYA / GIPUZKOA
+     - Siempre 4%
+  ========================================================= */
+const SIEMPRE_4_PCT = ["LA RIOJA","MADRID","MELILLA","ALAVA / ARABA","VIZCAYA / BIZKAIA","GIPUZKOA"];
+  if (SIEMPRE_4_PCT.includes(p)) {
+    if (!Number.isFinite(baseFinalNum)) return { tipoTxt: "4,00%", cuotaNum: null };
+    return { tipoTxt: "4,00%", cuotaNum: baseFinalNum * 0.04 };
+  }
+
+  /* =========================================================
+     MURCIA
+  ========================================================= */
+  if (p === "MURCIA") {
+    if (Number.isFinite(aniosUso) && aniosUso >= 12 && Number.isFinite(ccNum)) {
+      if (ccNum < 1000)  return { tipoTxt: "No obligados", cuotaNum: 0 };
+      if (ccNum <= 1500) return { tipoTxt: "Cuota fija", cuotaNum: 30 };
+      if (ccNum <= 2000) return { tipoTxt: "Cuota fija", cuotaNum: 50 };
+      return { tipoTxt: "Cuota fija", cuotaNum: 75 };
+    }
+    if (!Number.isFinite(baseFinalNum)) return { tipoTxt: "4,00%", cuotaNum: null };
+    return { tipoTxt: "4,00%", cuotaNum: baseFinalNum * 0.04 };
+  }
+
+  /* =========================================================
+     NAVARRA
+  ========================================================= */
+  if (p === "NAVARRA") {
+    if (Number.isFinite(aniosUso) && aniosUso > 10 && Number.isFinite(baseFinalNum) && baseFinalNum < 40000) {
+      return { tipoTxt: "No obligados", cuotaNum: 0 };
+    }
+    if (!Number.isFinite(baseFinalNum)) return { tipoTxt: "4,00%", cuotaNum: null };
+    return { tipoTxt: "4,00%", cuotaNum: baseFinalNum * 0.04 };
+  }
+
+  /* =========================================================
+     RESTO
+     - Base general 5%
+     - Andalucía + Asturias + Baleares: 4%
+     - Si CVF > 15 => 8%
+  ========================================================= */
+  let pct = 5;
+
+  const TIPO_4_PCT = [
+  "SEVILLA","CADIZ","MALAGA","GRANADA","CORDOBA","HUELVA","JAEN","ALMERIA",
+  "ASTURIAS",
+  "ISLAS BALEARES / ILLES BALARS"
+];
+  if (TIPO_4_PCT.includes(p)) pct = 4;
+
+  if (cvfNum !== null && cvfNum > 15) pct = 8;
+
+  const pctTxt = pct.toFixed(2).replace(".", ",") + "%";
+  if (!Number.isFinite(baseFinalNum)) return { tipoTxt: pctTxt, cuotaNum: null };
+  return { tipoTxt: pctTxt, cuotaNum: baseFinalNum * (pct / 100) };
+}
+
+
+
+
+
+
+
+function itpAplicaSegunVendedor(){
+  const sexoV = (document.getElementById("sexoVendedor")?.value || "").trim();
+  const esAutonomo = !!document.getElementById("autonomoVendedor")?.checked;
+
+  // ⚠️ Si aún no han elegido sexo => NO sabemos todavía
+  if (!sexoV) return null;
+
+  // SOCIEDAD => nunca ITP
+  if (sexoV === "SOCIEDAD") return false;
+
+  // HOMBRE/MUJER: si es autónomo => no ITP
+  if (sexoV === "HOMBRE" || sexoV === "MUJER") return !esAutonomo;
+
+  return null;
+}
+
+// ====== GASTOS FIJOS (SIEMPRE) ======
+const GASTOS_FIJOS = {
+  tasaTrafico: 55.70,
+  tasaExtra: 5.75,
+
+  // ✅ Unificado: Expediente + Gestión => 77,00€
+  gestionHervas: 77.00,
+
+  ivaPct: 21
+};
+
+function getIvaEG(gastosFueraCYL = 0){
+  const base =
+    GASTOS_FIJOS.gestionHervas +
+    (Number.isFinite(gastosFueraCYL) ? gastosFueraCYL : 0);
+
+  return Number((base * (GASTOS_FIJOS.ivaPct / 100)).toFixed(2));
+}
+
+function getTotalSoloGastos(gastosFueraCYL = 0){
+  const iva = getIvaEG(gastosFueraCYL);
+  return Number((
+    GASTOS_FIJOS.tasaTrafico +
+    GASTOS_FIJOS.tasaExtra +
+    GASTOS_FIJOS.gestionHervas +
+    gastosFueraCYL +
+    iva
+  ).toFixed(2));
+}
+function programarRegistroSPAPresupuesto() {
+  // Si aún no hay email/teléfono válidos, no grabes nada
+  if (typeof contactoOkParaCalculos === "function" && !contactoOkParaCalculos()) return;
+
+  // ✅ IDs REALES de tu HTML
+  const email    = (document.getElementById("emailContacto")?.value || "").trim();
+  const telefono = (document.getElementById("telefonoContacto")?.value || "").trim();
+
+  const matricula = (document.getElementById("matriculaVehiculo")?.value || "").trim();
+
+  // ✅ Marca correcta (coche select / moto input libre)
+  const marca = (typeof getMarcaFinal === "function")
+    ? getMarcaFinal()
+    : (document.getElementById("marca")?.value || "").trim();
+
+  // ✅ Fecha: usa tu variable fechaISO si existe (en tu HTML se valida así)
+  const fechaPrimeraMatriculacion =
+    (typeof fechaISO !== "undefined" && fechaISO)
+      ? fechaISO
+      : (document.getElementById("fechaPrimeraMatriculacion")?.value || "").trim();
+
+  const combustible = (document.getElementById("combustible")?.value || "").trim();
+  const cilindrada  = (document.getElementById("cilindrada")?.value || "").trim();
+
+  // ✅ Modelo: en tu lógica real el “modelo bueno” no siempre es el input
+  const esManual = (typeof modoManualActivo === "function") ? modoManualActivo() : false;
+  const tipoVeh  = (typeof getTipoVehiculoSeleccionado === "function") ? getTipoVehiculoSeleccionado() : "COCHE";
+  const modelo =
+    esManual
+      ? (document.getElementById("modeloManual")?.value || "").trim()
+      : (tipoVeh === "MOTO"
+          ? (document.getElementById("modeloInput")?.value || "").trim()
+          : (typeof modeloSeleccionado !== "undefined" ? (modeloSeleccionado?.nombre || "").trim() : (document.getElementById("modeloInput")?.value || "").trim())
+        );
+
+  const precioContrato = (document.getElementById("precioContrato")?.value || "").trim();
+
+  // Resultados pintados (estos ids dependen de tu HTML)
+  const itpTipoTxt   = (document.getElementById("itp_tipo")?.textContent || "").trim();
+  const itpCuotaTxt  = (document.getElementById("itp_cuota")?.textContent || "").trim();
+  const itpTotalTxt  = (document.getElementById("itp_total")?.textContent || "").trim();
+
+  // ⚠️ OJO: aquí tú tenías itp_tasas_dgt pero puede que en tu HTML sea otro id
+  const tasasDGTTxt  = (document.getElementById("itp_tasas_dgt")?.textContent || "").trim();
+
+  const gastosFueraCYLTxt = (document.getElementById("itp_gastos_fuera_cyl")?.textContent || "").trim();
+  const gestionHervasTxt  = (document.getElementById("itp_gestion_hervas")?.textContent || "").trim();
+  const ivaTxt            = (document.getElementById("itp_iva_gestion_hervas")?.textContent || "").trim();
+
+  // ✅ Aquí es donde “indicas los campos UF_CRM…”
+  const payloadFields = {
+    "TITLE": `Presupuesto ${matricula || "SIN MATRÍCULA"} ${new Date().toISOString().slice(0,10)}`, // 👈 MUY RECOMENDADO
+
+    "UF_CRM_192_1770914307": email,
+    "UF_CRM_192_1770916175": telefono,
+
+    "UF_CRM_192_1770916205": matricula,
+    "UF_CRM_192_1770916261": marca,
+    "UF_CRM_192_1770916273": fechaPrimeraMatriculacion,
+    "UF_CRM_192_1770916301": combustible,
+    "UF_CRM_192_1770916342": cilindrada,
+    "UF_CRM_192_1770973658": modelo,
+    "UF_CRM_192_1770916404": precioContrato,
+
+    // (Aquí meterás los UF_CRM del bloque 400..406 de tus pantallazos)
+    // "UF_CRM_192_...": itpTipoTxt,
+    // "UF_CRM_192_...": itpCuotaTxt,
+    // "UF_CRM_192_...": tasasDGTTxt,
+    // "UF_CRM_192_...": gastosFueraCYLTxt,
+    // "UF_CRM_192_...": gestionHervasTxt,
+    // "UF_CRM_192_...": ivaTxt,
+    // "UF_CRM_192_...": itpTotalTxt,
+  };
+
+  // Limpia vacíos
+  for (const k of Object.keys(payloadFields)) {
+    if (payloadFields[k] === "" || payloadFields[k] == null) delete payloadFields[k];
+  }
+
+  programarRegistroSPA(payloadFields);
+}
+
+
+
+async function registrarItemSPAPresupuesto1264() {
+  if (!contactoOkParaCalculos()) {
+    console.log("[SPA] No se crea: contacto no OK");
+    return null;
+  }
+
+  const email = (document.getElementById("emailContacto")?.value || "").trim().toLowerCase();
+  const telefono = (document.getElementById("telefonoContacto")?.value || "").trim();
+
+  const matricula = (document.getElementById("matriculaVehiculo")?.value || "")
+    .trim().toUpperCase().replace(/\s+/g, "");
+
+  const fechaPrimeraMatriculacion = (document.getElementById("fechaMat")?.value || "").trim();
+
+  // ✅ 1) Tipo vehículo (UNA sola vez, antes de usarlo)
+  const tipoVeh = (typeof getTipoVehiculoSeleccionado === "function")
+    ? getTipoVehiculoSeleccionado()
+    : "COCHE";
+
+  // ✅ 2) Campos dependientes de tipoVeh
+  const marca = (tipoVeh === "MOTO")
+    ? (document.getElementById("marcaLibre")?.value || "").trim()
+    : (document.getElementById("marca")?.value || "").trim();
+
+  const combustible = (tipoVeh === "MOTO")
+    ? ""
+    : (document.getElementById("combustible")?.value || "").trim();
+
+  const cilindrada = (tipoVeh === "MOTO")
+    ? (document.getElementById("cilindrada")?.value || "").trim()
+    : "";
+
+  // ✅ 3) Modelo (manual vs normal)
+  const esManual = (typeof modoManualActivo === "function")
+    ? modoManualActivo()
+    : false;
+
+  const modelo = esManual
+    ? (document.getElementById("modeloManual")?.value || "").trim()
+    : (document.getElementById("modeloInput")?.value || "").trim();
+
+  const precioContrato = (document.getElementById("precioContrato")?.value || "").trim();
+
+  // (opcional) debug rápido
+  // console.log("DEBUG", { tipoVeh, esManual, marca, modelo });
+
+  // Valores ya “pintados” en pantalla
+  const itpTipoTxt   = (document.getElementById("itp_tipo")?.textContent || "").trim();
+  const itpCuotaTxt  = (document.getElementById("itp_cuota")?.textContent || "").trim();
+  const itpTotalTxt  = (document.getElementById("itp_total")?.textContent || "").trim();
+
+  const itpPorcTxt   = (document.getElementById("itp_porcentaje")?.textContent || "").trim();
+  const itpValorTxt  = (document.getElementById("itp_valor")?.textContent || "").trim();
+  const tasasDGTTxt  = (document.getElementById("itp_tasas_dgt")?.textContent || "").trim();
+
+  const gastosFueraCYLTxt = (document.getElementById("itp_gastos_fuera_cyl")?.textContent || "").trim();
+  const gestionHervasTxt  = (document.getElementById("itp_gestion_hervas")?.textContent || "").trim();
+  const ivaTxt            = (document.getElementById("itp_iva_gestion_hervas")?.textContent || "").trim();
+
+  const key = [
+    email, telefono, matricula, fechaPrimeraMatriculacion, marca, modelo, combustible, cilindrada, precioContrato,
+    itpTipoTxt, itpCuotaTxt, tasasDGTTxt, gastosFueraCYLTxt, gestionHervasTxt, ivaTxt, itpTotalTxt
+  ].join("|");
+
+  if (_spaLastKey === key) {
+    console.log("[SPA] (skip) Mismo presupuesto, no duplico item");
+    return null;
+  }
+  _spaLastKey = key;
+
+  console.log("[SPA] 🔥 Creando item 1264…", { matricula, itpTotalTxt });
+
+  const fields = {
+    title: `Presupuesto ${matricula || "SIN MATRÍCULA"} ${new Date().toISOString().slice(0,10)}`,
+
+    ufCrm192_1770914307: email,
+    ufCrm192_1770916175: telefono,
+
+    ufCrm192_1770916205: matricula,
+    ufCrm192_1770916261: marca,
+    ufCrm192_1771233853: fechaPrimeraMatriculacion,
+    ufCrm192_1770916301: combustible,
+    ufCrm192_1770916342: cilindrada,
+    ufCrm192_1770973658: modelo,
+    ufCrm192_1770916404: precioContrato,
+
+    ufCrm192_1770968917: itpPorcTxt,
+    ufCrm192_1770968957: itpValorTxt,
+    ufCrm192_1770968989: tasasDGTTxt,
+    ufCrm192_1770969014: gastosFueraCYLTxt,
+    ufCrm192_1770969042: gestionHervasTxt,
+    ufCrm192_1770969095: ivaTxt,
+    ufCrm192_1770969110: itpTotalTxt,
+  };
+
+  for (const k of Object.keys(fields)) {
+    if (fields[k] == null || String(fields[k]).trim() === "" || fields[k] === "—") delete fields[k];
+  }
+
+  const url = restBase + "crm.item.add.json";
+  const p = new URLSearchParams();
+  p.set("entityTypeId", "1264");
+  for (const [k, v] of Object.entries(fields)) {
+    p.set(`fields[${k}]`, v);
+  }
+
+  const r = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: p.toString()
+  });
+
+  const j = await r.json();
+  if (j.error) throw new Error(j.error_description || j.error);
+
+  return j.result?.item?.id || j.result?.id || j.result;
+}
+
+function actualizarPresupuestoITP(){
+
+  const elGastosFueraCYL = document.getElementById("itp_gastos_fuera_cyl");
+  const elValoracion     = document.getElementById("itp_valoracion_inicial");
+  const elFactor         = document.getElementById("itp_factor");
+  const elBase           = document.getElementById("itp_base");
+  const elTipo           = document.getElementById("itp_tipo");
+  const elCuota          = document.getElementById("itp_cuota");
+  const elTotal          = document.getElementById("itp_total");
+  const elGestionHervas  = document.getElementById("itp_gestion_hervas");
+  const elIvaGestion     = document.getElementById("itp_iva_gestion_hervas");
+
+  const elCosteTipo  = document.getElementById("coste_itp_tipo");
+  const elCosteCuota = document.getElementById("coste_itp");
+
+  if (!elValoracion || !elFactor || !elBase || !elTipo || !elCuota || !elTotal) return;
+
+  // Limpieza
+  elValoracion.textContent = "—";
+  elFactor.textContent     = "—";
+  elBase.textContent       = "—";
+  elTipo.textContent       = "—";
+  elCuota.textContent      = "—";
+  elTotal.textContent      = "—";
+
+  if (elGastosFueraCYL) elGastosFueraCYL.textContent = "—";
+  if (elGestionHervas)  elGestionHervas.textContent  = "—";
+  if (elIvaGestion)     elIvaGestion.textContent     = "—";
+
+  if (elCosteTipo)  elCosteTipo.textContent  = "—";
+  if (elCosteCuota) elCosteCuota.textContent = "—";
+
+  // ⛔ NO calcular nada hasta que haya email + teléfono válidos
+  if (!contactoOkParaCalculos()) {
+    // (Opcional) si quieres dejar también Gestión/IVA en "—", NO pintes nada aquí.
+    return;
+  }
+
+  // ✅ A partir de aquí ya podemos pintar costes fijos
+  if (elGestionHervas) elGestionHervas.textContent = fmtEURfromNumber(GASTOS_FIJOS.gestionHervas);
+  if (elIvaGestion)    elIvaGestion.textContent    = fmtEURfromNumber(getIvaEG(0));
+
+// =============================
+// MODO MANUAL
+// =============================
+if (modoManualActivo()) {
+
+  const aplicaITP = itpAplicaSegunVendedor();
+  // Aún no sabemos (sexo vendedor vacío)
+  if (aplicaITP === null) return;
+
+  const gastosFueraCYL = 0;
+  const totalSoloGastos = getTotalSoloGastos(gastosFueraCYL);
+
+  if (elGastosFueraCYL) elGastosFueraCYL.textContent = fmtEURfromNumber(gastosFueraCYL);
+  if (elIvaGestion)     elIvaGestion.textContent     = fmtEURfromNumber(getIvaEG(gastosFueraCYL));
+
+  // Si no aplica ITP => solo gastos
+  if (aplicaITP === false) {
+    elValoracion.textContent = "—";
+    elFactor.textContent     = "—";
+    elBase.textContent       = "—";
+    elTipo.textContent       = "No aplica";
+    elCuota.textContent      = fmtEURfromNumber(0);
+    elTotal.textContent      = fmtEURfromNumber(totalSoloGastos);
+
+    if (elCosteTipo)  elCosteTipo.textContent  = "No aplica";
+    if (elCosteCuota) elCosteCuota.textContent = fmtEURfromNumber(0);
+
+    programarRegistroSPAPresupuesto();
+    return;
+  }
+
+  // ✅ AQUÍ tu objetivo:
+  // Base imponible = precio contrato
+  const precioTxt = (document.getElementById("precioContrato")?.value || "").trim();
+  const baseFinalNum = parseEURtoNumber(precioTxt);
+  if (baseFinalNum === null) return; // sin precio no calculamos
+
+  // Usar datos manuales
+  const cvfNum2   = parseCVFtoNumber((cvfManualEl?.value || "").trim());
+  const ccNumITP  = parseCCtoNumber((ccManualEl?.value || "").trim());
+
+  // Años de uso desde fecha primera matriculación (si existe)
+  let aniosUsoITP = null;
+  if (fechaISO) {
+    aniosUsoITP = calcularAniosUso(fechaISO, getFechaReferenciaDepreciacion());
+  }
+
+  // Calcular ITP con la base = precio
+  const provincia = (document.getElementById("provinciaComprador")?.value || "").trim();
+  if (!provincia) return;
+
+  const itpCalc  = calcularITPProvincia(provincia, cvfNum2, ccNumITP, aniosUsoITP, baseFinalNum);
+  const itpCuota = itpCalc && Number.isFinite(itpCalc.cuotaNum) ? itpCalc.cuotaNum : null;
+
+  const total = itpCuota !== null
+    ? Number((itpCuota + totalSoloGastos).toFixed(2))
+    : null;
+
+  // Pintar panel ITP:
+  // (Como no hay tablas, puedes dejar valoracion/factor en "—" y base = precio)
+  elValoracion.textContent = "—"; // o fmtEURfromNumber(baseFinalNum) si prefieres mostrar el mismo importe aquí
+  elFactor.textContent     = "—";
+  elBase.textContent       = fmtEURfromNumber(baseFinalNum);
+
+  elTipo.textContent  = itpCalc?.tipoTxt ?? "—";
+  elCuota.textContent = fmtEURfromNumber(itpCuota);
+  elTotal.textContent = fmtEURfromNumber(total);
+
+  if (elCosteTipo)  elCosteTipo.textContent  = itpCalc?.tipoTxt ?? "—";
+  if (elCosteCuota) elCosteCuota.textContent = fmtEURfromNumber(itpCuota);
+
+  programarRegistroSPAPresupuesto();
+  return;
+}
+
+  // =============================
+  // NORMAL
+  // =============================
+  const tipoVeh = getTipoVehiculoSeleccionado();
+
+  if (tipoVeh !== "MOTO" && !modeloSeleccionado) return;
+
+  const aplicaITP = itpAplicaSegunVendedor();
+
+  // Aún no sabemos (sexo vendedor vacío)
+  if (aplicaITP === null) return;
+
+  // No aplica realmente
+  if (aplicaITP === false) {
+    const gastosFueraCYL = 0;
+    const totalSoloGastos = getTotalSoloGastos(gastosFueraCYL);
+
+    if (elGastosFueraCYL) elGastosFueraCYL.textContent = fmtEURfromNumber(0);
+    if (elIvaGestion)     elIvaGestion.textContent     = fmtEURfromNumber(getIvaEG(0));
+
+    elTipo.textContent  = "No aplica";
+    elCuota.textContent = fmtEURfromNumber(0);
+    elTotal.textContent = fmtEURfromNumber(totalSoloGastos);
+
+    if (elCosteTipo)  elCosteTipo.textContent  = "No aplica";
+    if (elCosteCuota) elCosteCuota.textContent = fmtEURfromNumber(0);
+ console.log("[SPA] Presupuesto actualizado (NO APLICA) → creando item…");
+  programarRegistroSPAPresupuesto();
+
+    return;
+  }
+
+  const provincia = (document.getElementById("provinciaComprador")?.value || "").trim();
+  if (!provincia) return;
+
+  const gastosFueraCYL = calcularGastosFueraCYL(provincia);
+  const totalSoloGastos = getTotalSoloGastos(gastosFueraCYL);
+
+  if (elGastosFueraCYL) elGastosFueraCYL.textContent = fmtEURfromNumber(gastosFueraCYL);
+  if (elIvaGestion)     elIvaGestion.textContent     = fmtEURfromNumber(getIvaEG(gastosFueraCYL));
+
+  let valorBaseRaw = null;
+  let baseImpNumTablas = null;
+  let factorPct = null;
+
+if (tipoVeh === "MOTO") {
+  const tramoMoto = (cilSel?.value || "").trim();
+
+  const base = getValorBaseMotoPorTramo(tramoMoto);
+  const ajustado = getValorAjustadoMotoPorTramo(tramoMoto);
+
+  valorBaseRaw = base != null ? String(base) : null;
+  baseImpNumTablas = ajustado != null ? Number(ajustado) : null;
+
+  if (fechaISO) {
+    const an = calcularAniosUso(fechaISO, getFechaReferenciaDepreciacion());
+    factorPct = Number.isFinite(an) ? porcentajePorAniosUso(an) : null;
+  }
+} else {
+    valorBaseRaw = getValorRaw(modeloSeleccionado);
+    baseImpNumTablas = Number(getValorAjustadoRaw(modeloSeleccionado));
+
+    const usoInfo = getUsoInfo(modeloSeleccionado);
+    factorPct = Number.isFinite(usoInfo?.pct) ? usoInfo.pct : null;
+  }
+
+  const precioTxt = (document.getElementById("precioContrato")?.value || "").trim();
+  const precioNum = parseEURtoNumber(precioTxt);
+
+  let baseFinalNum = baseImpNumTablas;
+  let baseFinalRaw = baseImpNumTablas ? String(baseImpNumTablas) : null;
+
+  if (precioNum !== null && baseImpNumTablas !== null && precioNum > baseImpNumTablas) {
+    baseFinalNum = precioNum;
+    baseFinalRaw = String(Math.round(precioNum));
+  }
+
+  let cvfNum2 = null;
+  let ccNumITP = null;
+  let aniosUsoITP = null;
+
+  if (tipoVeh === "MOTO") {
+    ccNumITP = parseCCtoNumber(cilSel?.value);
+    if (fechaISO) {
+      aniosUsoITP = calcularAniosUso(fechaISO, getFechaReferenciaDepreciacion());
+    }
+  } else {
+    cvfNum2 = parseCVFtoNumber(getCVF(modeloSeleccionado));
+    ccNumITP = parseCCtoNumber(getCC(modeloSeleccionado));
+    aniosUsoITP = getUsoInfo(modeloSeleccionado)?.anios;
+  }
+
+  const itpCalc = calcularITPProvincia(provincia, cvfNum2, ccNumITP, aniosUsoITP, baseFinalNum);
+  const itpCuota = itpCalc && Number.isFinite(itpCalc.cuotaNum) ? itpCalc.cuotaNum : null;
+
+  const total = itpCuota !== null
+    ? Number((itpCuota + totalSoloGastos).toFixed(2))
+    : null;
+
+  elValoracion.textContent = fmtEURfromIntString(valorBaseRaw);
+  elFactor.textContent     = factorPct !== null ? fmtPct(factorPct) : "—";
+  elBase.textContent       = fmtEURfromIntString(baseFinalRaw);
+  elTipo.textContent       = itpCalc?.tipoTxt ?? "—";
+  elCuota.textContent      = fmtEURfromNumber(itpCuota);
+  elTotal.textContent      = fmtEURfromNumber(total);
+
+  if (elCosteTipo)  elCosteTipo.textContent  = itpCalc?.tipoTxt ?? "—";
+  if (elCosteCuota) elCosteCuota.textContent = fmtEURfromNumber(itpCuota);
+  // ✅ AQUI ESTABA EL AGUJERO
+console.log("[SPA] Presupuesto actualizado (NORMAL) → creando item…");
+programarRegistroSPAPresupuesto();
+
+}
+
+
+
+
+function setNeedIcon(id, ok) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = ok ? "✓" : "✗";
+  el.style.color = ok ? "#16a34a" : "#ff3b30"; // verde / rojo
+}
+
+function actualizarNecesariosPresupuesto() {
+  const marcaOk = getMarcaFinal() !== "";
+  const fechaOk = !!fechaISO;
+  const combOk  = !!(combSel?.value || "").trim();
+
+  // ✅ IMPORTANTE: “Modelo” real = modeloSeleccionado (no el input)
+  const modeloOk = modeloOkGlobal();
+
+  const wrapProv = document.getElementById("wrapProvinciaComprador");
+  const provSel  = document.getElementById("provinciaComprador");
+  const provVisible = !wrapProv || wrapProv.style.display !== "none";
+  const provOk = !provVisible || !!(provSel?.value || "").trim(); 
+  // si está oculto por tus reglas, lo damos por OK
+
+  setNeedIcon("need_marca_icon",  marcaOk);
+  setNeedIcon("need_fecha_icon",  fechaOk);
+  setNeedIcon("need_comb_icon",   combOk);
+  setNeedIcon("need_modelo_icon", modeloOk);
+  setNeedIcon("need_prov_icon",   provOk);
+}
+
+// Llamada inicial
+actualizarNecesariosPresupuesto();
+
+
+// Refrescar cuando cambia precio/liquidación (aunque ahora no afecten al cálculo, lo dejamos listo)
+document.getElementById("precioContrato")
+  ?.addEventListener("input", actualizarPresupuestoITP);
+  document.getElementById("provinciaComprador")
+  ?.addEventListener("change", () => {
+    actualizarPresupuestoITP();
+    actualizarNecesariosPresupuesto(); 
+    });
+    
+    document.getElementById("sexoVendedor")
+  ?.addEventListener("change", () => {
+    actualizarPresupuestoITP();
+    actualizarNecesariosPresupuesto();
+  });
+
+document.getElementById("autonomoVendedor")
+  ?.addEventListener("change", () => {
+    actualizarPresupuestoITP();
+    actualizarNecesariosPresupuesto();
+  });
+  // ✅ MOTO: si cambia la cilindrada => recalcular presupuesto/ITP
+document.getElementById("cilindrada")
+  ?.addEventListener("change", () => {
+    actualizarPresupuestoITP();
+    actualizarNecesariosPresupuesto();
+    refrescarBotonEnviar();
+  });
+
+// ============================
+// COMBOBOX MODELO: filtro + no texto libre
+// ============================
+let MODELOS_ACTUALES = [];
+
+function normLite(s){
+  return (s ?? "")
+    .toString()
+    .trim()
+    .toUpperCase()
+    // conservar Ñ
+    .replace(/Ñ/g, "__ENYE__")
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/__ENYE__/g, "Ñ");
+}
+
+function abrirListaModelo(){
+  if (modeloInput.disabled) return;
+  modeloList.style.display = "block";
+  renderListaModelosFiltrada(modeloInput.value);
+}
+
+function marcarNoSeleccionadoModelo(){
+  // Si el usuario está tecleando, ya NO hay selección válida
+  modeloInput.dataset.selected = "0";
+  modeloSeleccionado = null;
+  ocultarFicha();
+  actualizarPresupuestoITP();
+  actualizarNecesariosPresupuesto();
+  refrescarBotonEnviar();
+}
+
+function renderListaModelosFiltrada(term){
+  if (!modeloList) return;
+
+  const t = normLite(term);
+  const visibles = !t
+    ? MODELOS_ACTUALES
+    : MODELOS_ACTUALES.filter(m => normLite(m.nombre).includes(t));
+
+  modeloList.innerHTML = "";
+
+  if (!visibles.length){
+    const empty = document.createElement("div");
+    empty.style.cssText = "padding:10px 12px;font-size:13px;color:#667;";
+    empty.textContent = "No hay resultados. Sigue escribiendo…";
+    modeloList.appendChild(empty);
+    return;
+  }
+
+  visibles.forEach(m => {
+    const item = document.createElement("div");
+    item.setAttribute(
+      "style",
+      "padding:10px 12px;border-bottom:1px solid #f0f0f0;cursor:pointer;font-size:13px;line-height:1.25"
+    );
+
+    const parts = [m.nombre, `${getKW(m)} kW`];
+
+    const cc = getCC(m);
+    if (cc !== "—") parts.push(`${cc} cc`);
+
+    const cv = getCV(m);
+    if (cv !== "—") parts.push(`${cv} CV`);
+
+    const cvf = getCVF(m);
+    if (cvf !== "—") parts.push(`${cvf} CVF`);
+
+    const per = getPeriodo(m);
+    if (per !== "—") parts.push(per);
+
+    item.textContent = parts.join(" · ");
+
+    item.onmouseenter = () => renderModeloPreview(m);
+    item.onmouseleave = () => { modeloPrev.style.display = "none"; };
+
+    item.addEventListener("mousedown", (e) => {
+  e.preventDefault(); // clave: evita que el input pierda foco antes de tiempo
+  modeloSeleccionado = m;
+  modeloInput.value = m.nombre;
+  modeloInput.dataset.selected = "1";
+
+  modeloList.style.display = "none";
+  if (modeloPrev) modeloPrev.style.display = "none";
+
+  actualizarPresupuestoITP();
+  renderFicha();
+  actualizarNecesariosPresupuesto();
+  refrescarBotonEnviar();
+});
+
+
+    modeloList.appendChild(item);
+  });
+}
+
+
+function cargarModelosFiltrados(){
+  modeloSeleccionado = null;
+  ocultarFicha();
+
+  modeloInput.value = "";
+  modeloInput.disabled = true;
+  modeloInput.dataset.selected = "0";
+
+  modeloList.style.display = "none";
+  modeloList.innerHTML = "";
+  modeloPrev.style.display = "none";
+
+  if (!marcaObj || !anioMat || !combSel.value) return;
+
+  MODELOS_ACTUALES = getModelosFiltrados(combSel.value);
+  if (!MODELOS_ACTUALES.length) return;
+
+  modeloInput.disabled = false;
+
+  // Abrir lista
+  modeloInput.onfocus = abrirListaModelo;
+  modeloInput.onclick = abrirListaModelo;
+
+  // 🔎 Escribir = filtrar (pero invalida selección)
+  modeloInput.oninput = () => {
+    marcarNoSeleccionadoModelo();
+    abrirListaModelo();
+  };
+
+  // ✅ Si sale del input sin haber elegido un item -> limpiar
+  modeloInput.onblur = () => {
+    setTimeout(() => {
+      // si el dropdown se cerró por click en item, dataset.selected será "1"
+      const selected = modeloInput.dataset.selected === "1";
+      if (!selected){
+        modeloInput.value = "";
+        modeloList.style.display = "none";
+        modeloPrev.style.display = "none";
+        actualizarNecesariosPresupuesto();
+        refrescarBotonEnviar();
+      }
+    }, 120); // deja tiempo para click
+  };
+
+  // primera render
+  renderListaModelosFiltrada("");
+}
+
+
+  // ====== Marca/Combustible/Modelo (CON FILTRO) ======
+marcaSel.onchange = () => {
+  marcaObj = CATALOGO.find(m => m.marca === marcaSel.value) || null;
+
+  // resetea lo dependiente de marca
+  resetCombustibleModelo();
+
+  // ✅ SIEMPRE refresca los "datos necesarios"
+  actualizarNecesariosPresupuesto();
+
+  // si no hay marca válida, paro aquí
+  if (!marcaObj) return;
+
+  // si ya hay fecha, entonces sí cargo combustibles
+  if (anioMat) cargarCombustiblesFiltrados();
+  refrescarBotonEnviar(); 
+};
+
+  combSel.onchange = () => {
+    cargarModelosFiltrados();
+    actualizarNecesariosPresupuesto();
+    refrescarBotonEnviar();
+  };
+
+  // ====== Date Picker (Año -> Mes -> Día) ======
+  function openFechaModal(){
+    fechaOverlay.style.display = "block";
+    fechaModal.style.display = "block";
+
+    if (fechaISO) {
+      const [y,m] = fechaISO.split("-").map(n => parseInt(n,10));
+      pickedYear = y;
+      pickedMonth = m - 1;
+      fechaStep = "day";
+    } else {
+      const now = new Date();
+      pickedYear = null;
+      pickedMonth = null;
+      fechaStep = "year";
+      const cy = now.getFullYear();
+      yearPageStart = cy - (cy % 8);
+      if (yearPageStart > cy) yearPageStart -= 8;
+    }
+    renderFechaStep();
+  }
+
+  function closeFechaModal(){
+    fechaOverlay.style.display = "none";
+    fechaModal.style.display = "none";
+  }
+
+  function startOfMonth(y, m){ return new Date(y, m, 1); }
+  function daysInMonth(y, m){ return new Date(y, m + 1, 0).getDate(); }
+  function toISO(y, m, d){
+    const mm = String(m + 1).padStart(2,"0");
+    const dd = String(d).padStart(2,"0");
+    return `${y}-${mm}-${dd}`;
+  }
+
+  function renderYears(){
+    fechaTitle.textContent = "Selecciona año";
+    fechaBack.style.display = "none";
+    fechaCal.style.display = "none";
+    fechaGrid.style.display = "grid";
+
+    const hoy = new Date();
+    const yearNow = hoy.getFullYear();
+
+    fechaRange.textContent = `${yearPageStart} - ${yearPageStart + 7}`;
+    fechaGrid.style.gridTemplateColumns = "repeat(4, 1fr)";
+    fechaGrid.innerHTML = "";
+
+    for (let y = yearPageStart; y < yearPageStart + 8; y++){
+      const isFutureYear = y > yearNow;
+      const isActive = pickedYear === y;
+
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = String(y);
+
+      b.setAttribute("style", `
+        width:100%;
+        padding:10px 8px;
+        border-radius:10px;
+        border:1px solid ${isFutureYear ? "#eee" : (isActive ? "rgba(6,26,74,.25)" : "#e6e6e6")};
+        background:${isFutureYear ? "#f5f5f5" : (isActive ? "rgba(6,26,74,.06)" : "#fff")};
+        cursor:${isFutureYear ? "not-allowed" : "pointer"};
+        font-weight:${isActive ? "900" : "700"};
+        color:${isFutureYear ? "#aaa" : "#5d327a"};
+        box-sizing:border-box;
+      `);
+
+      if (isFutureYear) {
+        b.title = "Año no disponible todavía";
+      } else {
+        b.onclick = () => { pickedYear = y; fechaStep = "month"; renderFechaStep(); };
+      }
+
+      fechaGrid.appendChild(b);
+    }
+
+    fechaPrev.onclick = () => { yearPageStart -= 8; renderYears(); };
+    fechaNext.onclick = () => { yearPageStart += 8; renderYears(); };
+  }
+
+  function renderMonths(){
+    fechaTitle.textContent = "Selecciona mes";
+    fechaBack.style.display = "inline-block";
+    fechaCal.style.display = "none";
+    fechaGrid.style.display = "grid";
+
+    const hoy = new Date();
+    const yearNow = hoy.getFullYear();
+    const monthNow = hoy.getMonth();
+
+    const y = pickedYear ?? yearNow;
+    fechaRange.textContent = String(y);
+
+    fechaGrid.style.gridTemplateColumns = "repeat(4, 1fr)";
+    fechaGrid.innerHTML = "";
+
+    for (let i = 0; i < 12; i++){
+      const isActive = pickedMonth === i;
+      const isFutureMonth = (y === yearNow) && (i > monthNow);
+
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = MESES[i];
+
+      b.setAttribute("style", `
+        width:100%;
+        padding:10px 8px;
+        border-radius:10px;
+        border:1px solid ${isFutureMonth ? "#eee" : (isActive ? "rgba(6,26,74,.25)" : "#e6e6e6")};
+        background:${isFutureMonth ? "#f5f5f5" : (isActive ? "rgba(6,26,74,.06)" : "#fff")};
+        cursor:${isFutureMonth ? "not-allowed" : "pointer"};
+        font-weight:${isActive ? "900" : "700"};
+        color:${isFutureMonth ? "#aaa" : "#5d327a"};
+        box-sizing:border-box;
+      `);
+
+      if (isFutureMonth) {
+        b.title = "Mes no disponible todavía";
+      } else {
+        b.onclick = () => { pickedMonth = i; fechaStep = "day"; renderFechaStep(); };
+      }
+
+      fechaGrid.appendChild(b);
+    }
+
+    fechaBack.onclick = () => { fechaStep = "year"; renderFechaStep(); };
+    fechaPrev.onclick = () => { pickedYear = y - 1; renderMonths(); };
+    fechaNext.onclick = () => { pickedYear = y + 1; renderMonths(); };
+  }
+
+  function renderDays(){
+    fechaTitle.textContent = "Selecciona día";
+    fechaBack.style.display = "inline-block";
+    fechaGrid.style.display = "none";
+    fechaCal.style.display = "block";
+
+    const y = pickedYear ?? new Date().getFullYear();
+    const m = pickedMonth ?? new Date().getMonth();
+
+    const hoy = new Date();
+    const hoyISO = toISO(hoy.getFullYear(), hoy.getMonth(), hoy.getDate());
+
+    fechaRange.textContent = `${MESES[m]} ${y}`;
+    fechaDays.innerHTML = "";
+
+    const first = startOfMonth(y, m);
+    let weekday = (first.getDay() + 6) % 7;
+    const total = daysInMonth(y, m);
+    const selected = fechaISO;
+
+    for (let i = 0; i < weekday; i++){
+      const pad = document.createElement("div");
+      pad.setAttribute("style","height:36px");
+      fechaDays.appendChild(pad);
+    }
+
+    for (let d = 1; d <= total; d++){
+      const iso = toISO(y, m, d);
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = String(d);
+
+      const isSel = (selected === iso);
+      const isFuture = (iso > hoyISO);
+
+      b.setAttribute("style", `
+        height:36px;
+        border-radius:10px;
+        border:1px solid ${isFuture ? "#eee" : isSel ? "rgba(255,91,46,.55)" : "#e6e6e6"};
+        background:${isFuture ? "#f5f5f5" : isSel ? "rgba(255,91,46,.14)" : "#fff"};
+        cursor:${isFuture ? "not-allowed" : "pointer"};
+        font-weight:${isSel ? "900" : "700"};
+        color:${isFuture ? "#aaa" : (isSel ? "#ff5b2e" : "#5d327a")};
+      `);
+
+      if (isFuture) b.title = "Fecha no válida";
+
+      if (!isFuture) {
+        b.onclick = () => {
+  fechaISO = iso;
+  anioMat = y;
+  fechaInput.value = formatFechaES(fechaISO);
+  closeFechaModal();
+// ✅ SIEMPRE recalcular al cambiar fecha (también en MOTO)
+actualizarPresupuestoITP();
+actualizarNecesariosPresupuesto();
+refrescarBotonEnviar();
+  msg.textContent = "";
+  msg.style.color = "#5d327a";
+
+if (marcaSel.value) {
+  marcaObj = CATALOGO.find(m => m.marca === marcaSel.value) || null;
+
+  // ✅ Si ya hay combustible y modelo elegido, NO resetees nada.
+  // Solo recalcula con la nueva fecha.
+  if (combSel.value && modeloSeleccionado) {
+    renderFicha();
+    actualizarPresupuestoITP();
+  } else {
+    // Si todavía no hay selección completa, entonces sí resetea y recarga
+    resetCombustibleModelo();
+    if (marcaObj) cargarCombustiblesFiltrados();
+  }
+}
+
+
+  if (modeloSeleccionado) {
+    renderFicha();
+    actualizarPresupuestoITP();
+    
+  }
+  actualizarNecesariosPresupuesto();
+  refrescarBotonEnviar();
+};
+
+      }
+
+      fechaDays.appendChild(b);
+    }
+
+    fechaBack.onclick = () => { fechaStep = "month"; renderFechaStep(); };
+
+    fechaPrev.onclick = () => {
+      let ny = y, nm = m - 1;
+      if (nm < 0) { nm = 11; ny = y - 1; }
+      pickedYear = ny; pickedMonth = nm;
+      renderDays();
+    };
+
+    fechaNext.onclick = () => {
+      let ny = y, nm = m + 1;
+      if (nm > 11) { nm = 0; ny = y + 1; }
+      pickedYear = ny; pickedMonth = nm;
+      renderDays();
+    };
+  }
+
+  function renderFechaStep(){
+    if (fechaStep === "year") renderYears();
+    if (fechaStep === "month") renderMonths();
+    if (fechaStep === "day") renderDays();
+  }
+
+  fechaInput.onclick = openFechaModal;
+  fechaOverlay.onclick = closeFechaModal;
+  fechaClose.onclick = closeFechaModal;
+
+  // ======= Botón progreso =======
+  let progressInterval = null;
+  let progressValue = 0;
+
+  function startProgress() {
+    progressValue = 0;
+    btnProg.style.width = "0%";
+    progressInterval = setInterval(() => {
+      if (progressValue < 90) {
+        progressValue += Math.random() * 6;
+        btnProg.style.width = Math.min(progressValue, 90) + "%";
+      }
+    }, 250);
+  }
+
+  function finishProgress() {
+    clearInterval(progressInterval);
+    btnProg.style.width = "100%";
+  }
+
+  function resetProgress() {
+    clearInterval(progressInterval);
+    btnProg.style.width = "0%";
+  }
+
+
+  async function addTimelineComment(entityType, entityId, comment) {
+  const url = restBase + "crm.timeline.comment.add.json";
+  const p = new URLSearchParams();
+
+  p.set("fields[ENTITY_TYPE]", entityType); // "deal" o "lead"
+  p.set("fields[ENTITY_ID]", entityId);
+  p.set("fields[COMMENT]", comment);
+
+  const r = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: p.toString()
+  });
+
+  const j = await r.json();
+  if (j.error) throw new Error(j.error_description || j.error);
+
+  return j.result;
+}
+
+
+async function getContactIdByPhone(phone) {
+  const url = restBase + "crm.contact.list.json";
+  const q = new URLSearchParams();
+
+  // Limpieza básica del teléfono (quita espacios)
+  const target = normPhone(phone);
+
+  q.set("filter[PHONE]", target);
+  q.set("select[]", "ID");
+  q.set("select[]", "PHONE");
+
+  const r = await fetch(url + "?" + q.toString());
+  const j = await r.json();
+
+  if (j.error) throw new Error(j.error_description || j.error);
+
+  const list = Array.isArray(j.result) ? j.result : [];
+
+  for (const c of list) {
+    const phones = (c.PHONE || []).map(p => normPhone(p.VALUE || ""));
+    if (phones.includes(target)) return c.ID;
+  }
+
+  return null;
+}
+  
+// ====== BITRIX: crear PROSPECTO (LEAD) si no existe contacto ======
+async function createLeadFromFormulario(telefono, datos = {}) {
+      let telefonoNorm = normPhone(telefono || "");
+  if (telefonoNorm.startsWith("0034")) telefonoNorm = "+34" + telefonoNorm.slice(4);
+  const url = restBase + "crm.lead.add.json";
+  const p = new URLSearchParams();
+
+  p.set("fields[TITLE]", `PROSPECTO Transferencia · ${datos.matricula || "Sin matrícula"}`);
+  p.set("fields[STATUS_ID]", "UC_CAZ7EA");
+
+  // Teléfono
+  p.set("fields[PHONE][0][VALUE]", telefono || "");
+  p.set("fields[PHONE][0][VALUE_TYPE]", "WORK");
+
+  // ✅ EMAIL (si lo han puesto)
+  const email = (datos.email || "").trim().toLowerCase();
+  if (email) {
+    p.set("fields[EMAIL][0][VALUE]", email);
+    p.set("fields[EMAIL][0][VALUE_TYPE]", "WORK");
+  }
+
+  // Fuente (opcional)
+  p.set("fields[SOURCE_ID]", "UC_XWUZYP");
+
+  // ============================
+  // CAMPOS PERSONALIZADOS (LEAD)
+  // ============================
+// ✅ Cilindrada MOTO (lista Bitrix)
+if (getTipoVehiculoSeleccionado() === "MOTO") {
+  p.set("fields[UF_CRM_1770806381]", getCilindradaMotoLeadBitrixId());
+}
+// ✅ Comunicación a Cliente NUEVO (Antiguo Mail) => SI
+p.set("fields[UF_CRM_1741091004]", "50692");
+  p.set("fields[UF_CRM_60D2FEC34DE56]", datos.matricula || "");
+p.set("fields[UF_CRM_1636911376]", datos.marca || "");
+  p.set("fields[UF_CRM_1700163189]", datos.fechaISO || "");
+  p.set("fields[UF_CRM_1770134250]", datos.combustible || "");
+  p.set("fields[UF_CRM_1636911389]", datos.modelo || "");
+  p.set("fields[UF_CRM_1705487083]", datos.precioNormalizado || "");
+
+  // Fijos
+ const tg = getTipoGestionAuto();
+ const tipoGestionLabel = tg.label;
+
+p.set("fields[UF_CRM_1636368424]", tg.lead);
+  p.set("fields[UF_CRM_65566F70C9192]", "39294");
+  p.set("fields[UF_CRM_1611165066]", "2610");
+// EMAIL por defecto
+p.set("fields[UF_CRM_1700170058]", "39322");
+
+  // IDs (sexo, provincia, etc.)
+  p.set("fields[UF_CRM_1700160906]", datos.sexoBitrix || "");
+  p.set("fields[UF_CRM_1700160984]", datos.sexoVendedorBitrix || "");
+  p.set("fields[UF_CRM_1700161077]", datos.autonomoVendedorBitrix || "0");
+  p.set("fields[UF_CRM_1700161619]", datos.provinciaCompradorBitrix || "");
+
+  // técnicos
+  p.set("fields[UF_CRM_65566F710AA28]", datos.kwTxt || "");
+  p.set("fields[UF_CRM_65566F710015B]", datos.cvfTxt || "");
+  p.set("fields[UF_CRM_65566F70E8A83]", datos.ccTxt || "");
+
+
+
+
+  p.set("fields[COMMENTS]", datos.comentario || "");
+
+  const r = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: p.toString()
+  });
+
+  const j = await r.json();
+  console.log("crm.lead.add:", j);
+  if (j.error) throw new Error(j.error_description || j.error);
+
+  const leadId = j.result;
+
+  // ✅ FORZAR ETAPA sí o sí (aunque el add la ignore)
+  await forceLeadStage(leadId, "UC_CAZ7EA");
+
+  return leadId;
+}
+// ====== BITRIX: leer email actual del LEAD ======
+async function getLeadEmail(leadId){
+  const url = restBase + "crm.lead.get.json?id=" + encodeURIComponent(leadId);
+  const r = await fetch(url);
+  const j = await r.json();
+  if (j.error) throw new Error(j.error_description || j.error);
+
+  const emails = j.result?.EMAIL || [];
+  const first = emails[0]?.VALUE || "";
+  return String(first).trim().toLowerCase();
+}
+
+// ====== BITRIX: actualizar PROSPECTO (LEAD) existente ======
+async function updateLeadFromFormulario(leadId, email, datos = {}, opts = {}) {
+  const url = restBase + "crm.lead.update.json";
+  const p = new URLSearchParams();
+
+  p.set("id", leadId);
+
+  // Título (opcional)
+  p.set("fields[TITLE]", `PROSPECTO Transferencia · ${datos.matricula || "Sin matrícula"}`);
+// ✅ Mover lead a la etapa deseada
+p.set("fields[STATUS_ID]", "UC_CAZ7EA");
+
+  // Email (solo si hace falta)
+if (opts.setEmail) {
+  p.set("fields[EMAIL][0][VALUE]", email);
+  p.set("fields[EMAIL][0][VALUE_TYPE]", "WORK");
+}
+
+  // Campos principales
+  p.set("fields[UF_CRM_60D2FEC34DE56]", datos.matricula || "");
+  p.set("fields[UF_CRM_1636911376]", datos.marca || "");
+  p.set("fields[UF_CRM_1700163189]", datos.fechaISO || "");
+  p.set("fields[UF_CRM_1770134250]", datos.combustible || "");
+  p.set("fields[UF_CRM_1636911389]", datos.modelo || "");
+  p.set("fields[UF_CRM_1705487083]", datos.precioNormalizado || "");
+// ✅ Cilindrada MOTO (LEAD)
+if (getTipoVehiculoSeleccionado() === "MOTO") {
+  p.set("fields[UF_CRM_1770806381]", getCilindradaMotoLeadBitrixId());
+}
+
+  // Fijos
+  const tg = getTipoGestionAuto();
+p.set("fields[UF_CRM_1636368424]", tg.lead);
+  p.set("fields[UF_CRM_65566F70C9192]", "39294");
+  p.set("fields[UF_CRM_1611165066]", "2610");
+  p.set("fields[UF_CRM_1700170058]", "39322");
+
+
+  // IDs (sexo, provincia, etc.)
+  p.set("fields[UF_CRM_1700160906]", datos.sexoBitrix || "");
+  p.set("fields[UF_CRM_1700160984]", datos.sexoVendedorBitrix || "");
+  p.set("fields[UF_CRM_1700161077]", datos.autonomoVendedorBitrix || "0");
+  p.set("fields[UF_CRM_1700161619]", datos.provinciaCompradorBitrix || "");
+
+  // técnicos
+  p.set("fields[UF_CRM_65566F710AA28]", datos.kwTxt || "");
+  p.set("fields[UF_CRM_65566F710015B]", datos.cvfTxt || "");
+  p.set("fields[UF_CRM_65566F70E8A83]", datos.ccTxt || "");
+
+p.set("fields[COMMENTS]", datos.comentario || "");
+
+  const r = await fetch(url, {
+  method: "POST",
+  headers: { "Content-Type": "application/x-www-form-urlencoded" },
+  body: p.toString()
+});
+  const j = await r.json();
+  if (j.error) throw new Error(j.error_description || j.error);
+
+  return true;
+}
+
+
+// ====== HELPERS: marcar required/errores ======
+function setFieldError(el, on) {
+  if (!el) return;
+  el.style.border = on ? "2px solid crimson" : "1px solid #d0d0d0";
+}
+
+function focusAndError(el) {
+  setFieldError(el, true);
+  try { el.focus(); } catch(e) {}
+}
+
+let envioBloqueado = false;
+  // ====== Enviar (buscar contacto por email y asociar) ======
+btnEnviar.onclick = async () => {
+  // ⛔ EVITAR DOBLE ENVÍO
+  if (envioBloqueado) return;
+
+  // Helper para salir con error SIN dejar el envío bloqueado
+  const fail = (text, elFocus = null, startedProgress = false) => {
+    msg.textContent = text;
+    msg.style.color = "crimson";
+    if (startedProgress) resetProgress();
+    if (elFocus) focusAndError(elFocus);
+    btnText.textContent = "Enviar selección";
+    btnEnviar.disabled = false;
+    btnEnviar.style.cursor = "pointer";
+    return;
+  };
+
+  // ====== CAPTURAR BLOQUE ITP (lo que ves en pantalla) ======
+  const itpValoracion = txt("itp_valoracion_inicial");
+  const itpFactor     = txt("itp_factor");
+  const itpBase       = txt("itp_base");
+  const itpTipo       = txt("itp_tipo");
+  const itpCuota      = txt("itp_cuota");
+  const itpTotal      = txt("itp_total");
+  
+  const email         = (emailContacto?.value || "").trim().toLowerCase();
+
+  // ✅ extras del presupuesto (si están en pantalla)
+  const itpGastosFueraCYL = txt("itp_gastos_fuera_cyl");
+  const itpGestionHervas  = txt("itp_gestion_hervas");
+  const itpIvaGestion     = txt("itp_iva_gestion_hervas");
+
+  const sexoCompradorTxtHuman     = document.getElementById("sexo")?.value || "";
+  const sexoVendedorTxtHuman      = document.getElementById("sexoVendedor")?.value || "";
+  const esAutonomoVendedorHuman   = !!document.getElementById("autonomoVendedor")?.checked;
+  const esManual                  = modoManualActivo();
+
+  const telefonoRaw = (telefonoContacto?.value || "").trim();
+  let telefonoNorm = normPhone(telefonoRaw);
+if (telefonoNorm.startsWith("0034")) telefonoNorm = "+34" + telefonoNorm.slice(4);
+
+  // ====== VALIDACIONES (SIN BLOQUEAR ENVÍO AÚN) ======
+  if (!telefonoRaw) return fail("❗ Indica un teléfono de contacto", telefonoContacto);
+  if (!telefonoValido(telefonoRaw)) return fail("❗ Teléfono no válido", telefonoContacto);
+
+  // limpiar errores previos
+  setFieldError(telefonoContacto, false);
+  setFieldError(matriculaVehiculo, false);
+  setFieldError(marcaSel, false);
+  setFieldError(fechaInput, false);
+  setFieldError(combSel, false);
+  setFieldError(modeloInput, false);
+  setFieldError(document.getElementById("sexo"), false);
+  setFieldError(document.getElementById("sexoVendedor"), false);
+
+  // Matrícula
+  const matricula = (matriculaVehiculo?.value || "")
+    .trim()
+    .toUpperCase()
+    .replace(/\s+/g, "");
+
+  if (!matricula) return fail("❗ Matrícula obligatoria", matriculaVehiculo);
+
+  // Marca
+
+const tipoVeh = getTipoVehiculoSeleccionado();
+
+const marcaFinal = getMarcaFinal();
+const elMarcaFocus = (tipoVeh === "MOTO")
+  ? document.getElementById("marcaLibre")
+  : document.getElementById("marca");
+
+if (!marcaFinal) {
+  return fail(tipoVeh === "MOTO" ? "❗ Indica la marca de la moto" : "❗ Selecciona marca", elMarcaFocus);
+}
+
+  // Fecha
+  if (!fechaISO) return fail("❗ Selecciona fecha de primera matriculación", fechaInput);
+
+    // Combustible / Cilindrada según tipo
+  if (getTipoVehiculoSeleccionado() === "MOTO") {
+    if (!cilSel?.value) return fail("❗ Selecciona cilindrada", cilSel);
+  } else {
+    if (!combSel?.value) return fail("❗ Selecciona combustible", combSel);
+  }
+
+const modeloTxt = esManual
+  ? (modeloManualEl?.value || "").trim()
+  : (tipoVeh === "MOTO"
+      ? (modeloInput?.value || "").trim()
+      : (modeloSeleccionado?.nombre || "").trim()
+    );
+
+  if (!modeloTxt) {
+    return fail(esManual ? "❗ Indica Modelo (D.3)" : "❗ Selecciona modelo", esManual ? modeloManualEl : modeloInput);
+  }
+
+  let ccTxt = "", cvfTxt = "", kwTxt = "";
+  if (esManual) {
+    ccTxt  = (ccManualEl?.value || "").trim();
+    cvfTxt = (cvfManualEl?.value || "").trim();
+    kwTxt  = (kwManualEl?.value || "").trim();
+
+    if (!ccTxt || !cvfTxt || !kwTxt) {
+      msg.textContent = "❗ Rellena P.1 (Cilindrada), P.2.1 (Potencia fiscal) y P.2 (kW)";
+      msg.style.color = "crimson";
+      focusAndError(!ccTxt ? ccManualEl : !cvfTxt ? cvfManualEl : kwManualEl);
+      btnEnviar.disabled = false;
+      btnEnviar.style.cursor = "pointer";
+      btnText.textContent = "Enviar selección";
+      return;
+    }
+  }
+
+// ✅ Tipo gestión AUTOMÁTICO según tipo de vehículo (MOTO/COCHE)
+const tg = getTipoGestionAuto();
+const tipoGestionBitrixLead = tg.lead;
+const tipoGestionBitrixDeal = tg.deal;
+const tipoGestionLabel = tg.label;
+
+  // Casos concretos
+  const casosTxt = (document.getElementById("casosConcretos")?.value || "").trim();
+  if (!casosTxt) return fail("❗ Selecciona casos concretos", document.getElementById("casosConcretos"));
+
+  const casosBitrix = MAP_CASOS_CONCRETOS_BITRIX[casosTxt];
+  if (!casosBitrix) return fail("❌ Casos concretos no reconocido", document.getElementById("casosConcretos"));
+
+  // Sexo comprador
+  const sexoTxt = (document.getElementById("sexo")?.value || "").trim();
+  if (!sexoTxt) return fail("❗ Selecciona sexo", document.getElementById("sexo"));
+
+  const sexoDealBitrix = MAP_SEXO_BITRIX[sexoTxt];
+  const sexoLeadBitrix = MAP_SEXO_LEAD_BITRIX[sexoTxt];
+  if (!sexoDealBitrix || !sexoLeadBitrix) return fail("❌ Sexo no reconocido", document.getElementById("sexo"));
+
+  // Sexo vendedor
+  const sexoVendedorTxt = (document.getElementById("sexoVendedor")?.value || "").trim();
+  if (!sexoVendedorTxt) return fail("❗ Selecciona sexo del vendedor", document.getElementById("sexoVendedor"));
+
+  const sexoVendedorDealBitrix = MAP_SEXO_VENDEDOR_BITRIX[sexoVendedorTxt];
+  const sexoVendedorLeadBitrix = MAP_SEXO_VENDEDOR_LEAD_BITRIX[sexoVendedorTxt];
+  if (!sexoVendedorDealBitrix || !sexoVendedorLeadBitrix) {
+    return fail("❌ Sexo vendedor no reconocido", document.getElementById("sexoVendedor"));
+  }
+
+  // Provincia comprador
+  const provinciaCompradorTxt = (document.getElementById("provinciaComprador")?.value || "").trim();
+  if (!provinciaCompradorTxt) return fail("❗ Selecciona la provincia del comprador", document.getElementById("provinciaComprador"));
+
+  const provKey = normTxt(provinciaCompradorTxt);
+  const provinciaDealBitrix = MAP_PROVINCIA_COMPRADOR_BITRIX[provKey];
+  const provinciaLeadBitrix = MAP_PROVINCIA_LEAD_BITRIX[provKey];
+  if (!provinciaDealBitrix || !provinciaLeadBitrix) {
+    return fail("❌ Provincia comprador no reconocida", document.getElementById("provinciaComprador"));
+  }
+
+  // ✅ IDs finales (Lead vs Deal)
+  const sexoBitrix               = sexoLeadBitrix;
+  const sexoVendedorBitrix       = sexoVendedorLeadBitrix;
+  const provinciaCompradorBitrix = provinciaLeadBitrix;
+
+  const sexoDealFinal            = sexoDealBitrix;
+  const sexoVendedorDealFinal    = sexoVendedorDealBitrix;
+  const provinciaDealFinal       = provinciaDealBitrix;
+
+  // Autónomo vendedor
+  const autonomoVendedorBitrix =
+    document.getElementById("autonomoVendedor")?.checked ? "1" : "0";
+
+  // Precio
+  const precioTxt = (document.getElementById("precioContrato")?.value || "").trim();
+  if (!precioTxt) return fail("❗ Indica el precio", document.getElementById("precioContrato"));
+
+  const precioNormalizado = precioTxt
+    .replace(/[^\d,\.]/g, "")
+    .replace(/\./g, "")
+    .replace(",", ".");
+
+let kwTxtFinal = "", cvfTxtFinal = "", ccTxtFinal = "";
+
+if (esManual) {
+  // 🔹 Manual (coche o moto)
+  kwTxtFinal  = String(kwTxt || "").replace(/[^\d]/g, "");
+  cvfTxtFinal = String(cvfTxt || "").trim().replace(",", ".");
+  ccTxtFinal  = String(ccTxt || "").replace(/\D/g, "");
+
+} else if (tipoVeh === "MOTO") {
+  // 🔹 MOTO automática (texto literal del select)
+  kwTxtFinal  = "";
+  cvfTxtFinal = "";
+
+  const opt = cilSel?.options[cilSel.selectedIndex];
+  ccTxtFinal = opt ? opt.text : "";
+  
+} else {
+  // 🔹 COCHE catálogo
+  kwTxtFinal  = String(getKW(modeloSeleccionado) || "").replace(/[^\d]/g, "");
+  cvfTxtFinal = String(getCVF(modeloSeleccionado) || "").trim().replace(",", ".");
+  ccTxtFinal  = String(getCC(modeloSeleccionado) || "").replace(/\D/g, "");
+}
+
+  // ====== CAPTURAR FICHA TÉCNICA (lo visible en pantalla) ======
+  const ftKwTxt      = txt("ft_kw");
+  const ftCvTxt      = txt("ft_cv");
+  const ftCvfTxt     = txt("ft_cvf");
+  const ftCcTxt      = txt("ft_cc");
+  const ftCilTxt     = txt("ft_cil");
+  const ftPeriodoTxt = txt("ft_periodo");
+  const ftUsoTxt     = txt("ft_uso_pct");
+
+
+// ✅ COMENTARIO TIMELINE NEGOCIACION
+const comentarioTimeline = [
+  `📄 FORMULARIO ${tipoGestionLabel}`,
+  "════════════════════════════════════",
+  "",
+  "📞 DATOS DE CONTACTO",
+  `✉ Email: ${email || "—"}`,
+  `📱 Teléfono: ${telefonoNorm || "—"}`,
+  "",
+  "🚗 DATOS DEL VEHÍCULO",
+  `🔹 Matrícula: ${matricula || "—"}`,
+  `🔹 Marca: ${marcaFinal || "—"}`,
+  `🔹 Modelo: ${modeloTxt || "—"}`,
+  `🔹 Combustible: ${labelCombustible(combSel.value) || "—"}`,
+  `🔹 Cilindrada: ${getCilindradaSeleccionada()}`,
+  `🔹 Fecha 1ª matriculación: ${fechaISO || "—"}`,
+  "",
+  "⚙ DATOS TÉCNICOS",
+  `Potencia (kW): ${ftKwTxt}`,
+  `Potencia (CV): ${ftCvTxt}`,
+  `Potencia fiscal (CVF): ${ftCvfTxt}`,
+  `Cilindrada (cc): ${ftCcTxt}`,
+  `Cilindros: ${ftCilTxt}`,
+  `Periodo comercial: ${ftPeriodoTxt}`,
+  `Años de uso / % aplicado: ${ftUsoTxt}`,
+  "",
+  "👤 DATOS PERSONALES",
+  `Sexo comprador: ${labelSexo(sexoCompradorTxtHuman)}`,
+  `Sexo vendedor: ${labelSexo(sexoVendedorTxtHuman)}`,
+  `Vendedor autónomo: ${labelSiNo(esAutonomoVendedorHuman)}`,
+  `Provincia comprador: ${provinciaCompradorTxt || "—"}`,
+  "",
+  "💰 PRECIO INDICADO",
+  `Precio introducido: ${precioTxt || "—"}`,
+  `Precio normalizado: ${precioNormalizado || "—"}`,
+  "",
+  "🧾 PRESUPUESTO / ITP",
+  `Valoración inicial: ${itpValoracion}`,
+  `Factor corrección: ${itpFactor}`,
+  `Base imponible: ${itpBase}`,
+  `Tipo impositivo: ${itpTipo}`,
+  `ITP (cuota): ${itpCuota}`,
+  "",
+  "💼 COSTE DEL TRÁMITE",
+  `Tasa Tráfico: ${GASTOS_FIJOS.tasaTrafico.toFixed(2)} €`,
+  `Colegio Gestores: ${GASTOS_FIJOS.tasaExtra.toFixed(2)} €`,
+  `Gastos fuera CYL: ${itpGastosFueraCYL}`,
+  `Gestión Hervas: ${itpGestionHervas}`,
+  `IVA (21%): ${itpIvaGestion}`,
+  "",
+  `💳 TOTAL MOSTRADO AL CLIENTE: ${itpTotal}`,
+  "",
+  `🕒 Fecha envío: ${new Date().toLocaleString("es-ES")}`
+].join("\n");
+
+  // ✅ AHORA SÍ: bloquear envío + UI + progreso (ya pasaron validaciones)
+  envioBloqueado = true;
+  let envioExitoso = false; // ✅ NUEVO: controla si desbloqueamos o no al final
+
+  btnEnviar.disabled = true;
+  btnEnviar.style.cursor = "not-allowed";
+  btnText.textContent = "Enviando…";
+  msg.textContent = "Buscando contacto";
+  msg.style.color = "#5d327a";
+  startProgress();
+
+  try {
+    // ==========================================
+    // ✅ MODO EDICIÓN: si viene ?Id=123 => UPDATE LEAD
+    // ==========================================
+    if (LEAD_ID_EN_URL) {
+      msg.textContent = `Actualizando prospecto ${LEAD_ID_EN_URL} en Bitrix…`;
+      msg.style.color = "#5d327a";
+
+      const emailNuevo  = (email || "").trim().toLowerCase();
+      const emailActual = await getLeadEmail(LEAD_ID_EN_URL);
+      const mandarEmailEnUpdate = (emailNuevo && emailNuevo !== emailActual);
+
+const comentario = comentarioTimeline; // ✅ usamos el mismo comentario completo
+
+
+      await updateLeadFromFormulario(LEAD_ID_EN_URL, email, {
+        matricula,
+        marca: marcaFinal,
+        fechaISO,
+        combustible: labelCombustible(combSel.value),
+        modelo: modeloTxt,
+        precioNormalizado,
+
+        tipoGestionBitrix: tipoGestionBitrixLead,
+        casosBitrix,
+
+        sexoBitrix,
+        sexoVendedorBitrix,
+        autonomoVendedorBitrix,
+        provinciaCompradorBitrix,
+        provinciaCompradorTxt,
+
+        kwTxt: kwTxtFinal,
+        cvfTxt: cvfTxtFinal,
+        ccTxt: ccTxtFinal,
+
+        comentarioTimeline
+      }, { setEmail: mandarEmailEnUpdate });
+
+      await addTimelineComment("lead", LEAD_ID_EN_URL, comentarioTimeline);
+
+      finishProgress();
+      btnText.textContent = "Actualizado ✔";
+      msg.textContent = `✅ Prospecto actualizado (Lead ${LEAD_ID_EN_URL}).`;
+      msg.style.color = "green";
+      envioExitoso = true; // ✅ NUEVO
+      return;
+    }
+
+    // ===== Helpers (los dejo aquí para que puedas copiar/pegar tal cual) =====
+    async function getContactEmails(contactId){
+      const url = restBase + "crm.contact.get.json?id=" + encodeURIComponent(contactId);
+      const r = await fetch(url);
+      const j = await r.json();
+      if (j.error) throw new Error(j.error_description || j.error);
+
+      const emails = Array.isArray(j.result?.EMAIL) ? j.result.EMAIL : [];
+      return emails
+        .map(e => String(e.VALUE || "").trim().toLowerCase())
+        .filter(Boolean);
+    }
+
+    async function addEmailToContactIfNeeded(contactId, email){
+      const newEmail = (email || "").trim().toLowerCase();
+      if (!newEmail) return false;
+
+      const existing = await getContactEmails(contactId);
+      if (existing.includes(newEmail)) return false;
+
+      const url = restBase + "crm.contact.update.json";
+      const p = new URLSearchParams();
+      p.set("id", contactId);
+
+      const idx = existing.length;
+      p.set(`fields[EMAIL][${idx}][VALUE]`, newEmail);
+      p.set(`fields[EMAIL][${idx}][VALUE_TYPE]`, "WORK");
+
+      const r = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: p.toString()
+      });
+
+      const j = await r.json();
+      if (j.error) throw new Error(j.error_description || j.error);
+
+      return true;
+    }
+
+    // ==========================================
+    // ✅ FLUJO NORMAL
+    // ==========================================
+    const contactId = await getContactIdByPhone(telefonoNorm);
+
+    if (!contactId) {
+      msg.textContent = "No existe contacto. Creando prospecto";
+      msg.style.color = "#5d327a";
+
+const leadId = await createLeadFromFormulario(telefonoNorm, {
+  email,
+  matricula,
+  marca: marcaFinal,
+  fechaISO,
+  combustible: labelCombustible(combSel.value),
+  modelo: modeloTxt,
+  precioTxt,
+  precioNormalizado,
+  tipoGestionBitrix: tipoGestionBitrixLead,
+  casosBitrix,
+  sexoBitrix,
+  sexoVendedorBitrix,
+  autonomoVendedorBitrix,
+  provinciaCompradorBitrix,
+  provinciaCompradorTxt,
+  kwTxt: kwTxtFinal,
+  cvfTxt: cvfTxtFinal,
+  ccTxt: ccTxtFinal,
+
+  // ✅ ESTA ES LA CLAVE:
+  comentario: comentarioTimeline
+});
+
+      await addTimelineComment("lead", leadId, comentarioTimeline);
+
+      finishProgress();
+      btnText.textContent = "Enviado ✔";
+      msg.textContent = `✅ Prospecto creado (Lead ${leadId}). Nuestro equipo continuará el trámite.`;
+      msg.style.color = "green";
+      envioExitoso = true; // ✅ NUEVO
+      return;
+    }
+
+    // ✅ Si SÍ existe contacto: añadir email del formulario al contacto (si no lo tiene ya)
+    try {
+      const updated = await addEmailToContactIfNeeded(contactId, email);
+      if (updated) console.log("✅ Email añadido al contacto", contactId, email);
+      else console.log("ℹ️ Email ya existía o no se indicó email");
+    } catch (e) {
+      console.warn("⚠️ No se pudo actualizar el email del contacto (seguimos con el deal):", e);
+    }
+
+    msg.textContent = "Creando espere a que aparezca la confirmación";
+    msg.style.color = "#5d327a";
+
+    const base = restBase + "crm.deal.add.json";
+    const p = new URLSearchParams();
+
+    p.set("fields[TITLE]", `${matricula} - VEH. Presupuesto Vehículos Transferencia Colab`);
+
+    // ✅ asociación real del contacto
+    p.set("fields[CONTACT_ID]", contactId);
+    p.set("fields[SOURCE_ID]", "UC_XWUZYP");
+    p.set("fields[STAGE_ID]", "C10:UC_60TUD1");
+    p.set("fields[CATEGORY_ID]", "10");
+    p.set("fields[UF_CRM_5FFC3E49E703A]", "918");
+
+    p.set("fields[UF_CRM_1613497017]", marcaFinal || "");
+    p.set("fields[UF_CRM_1610644803]", tipoGestionBitrixDeal);
+    p.set("fields[UF_CRM_1646758928]", casosBitrix);
+    p.set("fields[UF_CRM_1614621036]", sexoDealFinal);
+    p.set("fields[UF_CRM_1614621146]", sexoVendedorDealFinal);
+    p.set("fields[UF_CRM_1615570102]", autonomoVendedorBitrix);
+    p.set("fields[UF_CRM_1613474689]", provinciaDealFinal);
+    p.set("fields[UF_CRM_1704963093]", precioNormalizado);
+
+    p.set("fields[UF_CRM_1720110326]", "48572");
+    p.set("fields[UF_CRM_1613473375]", cvfTxtFinal); // P.2.1
+    p.set("fields[UF_CRM_1613471054]", ccTxtFinal);  // P.1
+    p.set("fields[UF_CRM_1613473435]", kwTxtFinal);  // P.2
+
+    p.set("fields[UF_CRM_1610623540]", modeloTxt); // D.3
+    // ✅ Cilindrada MOTO (DEAL - campo lista)
+if (getTipoVehiculoSeleccionado() === "MOTO") {
+  p.set("fields[UF_CRM_1770803458]", getCilindradaMotoBitrixId());
+}
+    p.set("fields[UF_CRM_1636368189]", labelCombustible(combSel.value));
+    p.set("fields[UF_CRM_1610622809]", matricula);
+
+    // Valoración ajustada / periodo (solo si catálogo)
+    if (!esManual) {
+      p.set("fields[UF_CRM_1700568311]", getValorAjustadoRaw(modeloSeleccionado));
+      p.set("fields[UF_CRM_1621337594]", getPeriodo(modeloSeleccionado));
+    }
+
+    const r = await fetch(base, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: p.toString()
+    });
+
+    const j = await r.json();
+    if (j.error) throw new Error(j.error_description || j.error);
+
+    const dealId = j.result;
+
+    // ✅ mover etapa después
+    await new Promise(res => setTimeout(res, 250));
+    await moveDealStage(dealId, "C10:NEW");
+// Convierte "8.392,00 €" / "8392,00€" / "8392.00" => "8392.00"
+function toBitrixPriceString(txtEUR){
+  const n = parseEURtoNumber(txtEUR); // ya la tienes en tu script
+  if (!Number.isFinite(n)) return null;
+  return n.toFixed(2);
+}
+
+// Trae las líneas actuales del deal
+async function getDealProductRows(dealId){
+  const url = restBase + "crm.deal.productrows.get.json?id=" + encodeURIComponent(dealId);
+  const r = await fetch(url);
+  const j = await r.json();
+  console.log("crm.deal.productrows.get:", j);
+  if (j.error) throw new Error(j.error_description || j.error);
+  return Array.isArray(j.result) ? j.result : [];
+}
+
+// ADD: conserva lo que hay y añade/actualiza la línea del producto
+async function addDealProductRow(dealId, { productId, price, quantity = 1 }){
+  const existing = await getDealProductRows(dealId);
+
+  // normaliza filas existentes al formato que acepta SET
+  const rows = existing.map(row => ({
+    PRODUCT_ID: row.PRODUCT_ID,
+    PRICE: row.PRICE,
+    QUANTITY: row.QUANTITY,
+    DISCOUNT_TYPE_ID: row.DISCOUNT_TYPE_ID,
+    DISCOUNT_RATE: row.DISCOUNT_RATE,
+    DISCOUNT_SUM: row.DISCOUNT_SUM,
+    TAX_RATE: row.TAX_RATE,
+    TAX_INCLUDED: row.TAX_INCLUDED,
+    MEASURE_CODE: row.MEASURE_CODE,
+    MEASURE_NAME: row.MEASURE_NAME,
+    SORT: row.SORT
+  }));
+
+  const newRow = {
+    PRODUCT_ID: String(productId),
+    PRICE: String(price),
+    QUANTITY: String(quantity)
+  };
+
+  // 👇 por defecto: si ya existe PRODUCT_ID=56, lo actualiza (no duplica)
+  const idx = rows.findIndex(r => String(r.PRODUCT_ID) === String(productId));
+  if (idx >= 0) rows[idx] = { ...rows[idx], ...newRow };
+  else rows.push(newRow);
+
+  const url = restBase + "crm.deal.productrows.set.json";
+  const p = new URLSearchParams();
+  p.set("id", String(dealId));
+
+  rows.forEach((r, i) => {
+    Object.entries(r).forEach(([k, v]) => {
+      if (v === undefined || v === null || v === "") return;
+      p.set(`rows[${i}][${k}]`, String(v));
+    });
+  });
+
+  const resp = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: p.toString()
+  });
+
+  const j = await resp.json();
+  console.log("crm.deal.productrows.set (ADD pattern):", j);
+  if (j.error) throw new Error(j.error_description || j.error);
+  return true;
+}
+
+// Wrapper: añade producto 56 con precio = ITP (sin borrar las demás líneas)
+async function addProduct56FromITP(dealId, itpText){
+  const price = toBitrixPriceString(itpText);
+  if (price === null) {
+    console.warn("ITP inválido, no se añade producto 56:", itpText);
+    return false;
+  }
+  return addDealProductRow(dealId, { productId: 56, price, quantity: 1 });
+}
+
+// ✅ ADD producto 56 con precio = ITP
+    await addProduct56FromITP(dealId, itpCuota);
+    await addTimelineComment("deal", dealId, comentarioTimeline);
+
+    finishProgress();
+    btnText.textContent = "Enviado ✔";
+    msg.textContent = `✅ Enviado (Deal ${dealId}) · Contacto ${contactId}`;
+    msg.style.color = "green";
+    envioExitoso = true; // ✅ NUEVO
+
+  } catch (e) {
+    console.error(e);
+    resetProgress();
+    btnText.textContent = "Reintentar envío";
+    msg.textContent = "❌ Error al enviar";
+    msg.style.color = "crimson";
+  }  finally {
+    // ✅ SIEMPRE liberar bloqueo interno
+    envioBloqueado = false;
+
+    // ✅ SOLO re-habilitar si NO fue exitoso
+    if (!envioExitoso) {
+      btnEnviar.disabled = false;
+      btnEnviar.style.cursor = "pointer";
+    }
+  }
+};
+
+// ====== REGLAS VISUALES (COMBINADAS) ======
+const sexoVendedorSel = document.getElementById("sexoVendedor");
+const chkAutonomoVendedor = document.getElementById("autonomoVendedor");
+
+const wrapProvinciaComprador = document.getElementById("wrapProvinciaComprador");
+const wrapAutonomoVendedor   = document.getElementById("wrapAutonomoVendedor");
+
+function aplicarReglas() {
+  const sexo = (sexoVendedorSel?.value || "").trim();
+  const esSociedad = (sexo === "SOCIEDAD");
+
+  // ✅ NUNCA ocultar provincia comprador
+  wrapProvinciaComprador.style.display = "block";
+
+  // ✅ Si quieres mantener que el checkbox "autónomo" se oculte cuando es SOCIEDAD (esto sí puede quedarse)
+  wrapAutonomoVendedor.style.display = esSociedad ? "none" : "block";
+
+  // ✅ Si es SOCIEDAD, desmarco autónomo (opcional, pero coherente)
+  if (esSociedad) {
+    chkAutonomoVendedor.checked = false;
+  }
+
+  // 🚫 Importante: NO borrar nunca la provincia del comprador
+  // document.getElementById("provinciaComprador").value = "";  // <- fuera
+}
+
+
+// Eventos
+sexoVendedorSel?.addEventListener("change", aplicarReglas);
+chkAutonomoVendedor?.addEventListener("change", aplicarReglas);
+
+// Ejecutar al cargar
+aplicarReglas();
+
+// ============================
+// EVENTOS PARA REFRESCAR EL BOTÓN
+// ============================
+[
+  telefonoContacto,
+  matriculaVehiculo,
+  marcaSel,
+  fechaInput,
+  combSel,
+  modeloInput,
+  document.getElementById("modeloNoLista"),
+document.getElementById("modeloManual"),
+document.getElementById("ccManual"),
+document.getElementById("cvfManual"),
+document.getElementById("kwManual"),
+  document.getElementById("sexo"),
+  document.getElementById("sexoVendedor"),
+  document.getElementById("provinciaComprador"),
+  document.getElementById("precioContrato"),
+  document.getElementById("autonomoVendedor"),
+].forEach(el => {
+  if (!el) return;
+  el.addEventListener("input", refrescarBotonEnviar);
+  el.addEventListener("change", refrescarBotonEnviar);
+});
+
+// Estado inicial (apagado al cargar)
+refrescarBotonEnviar();
+// watcher antifallos autofill (NO falla nunca)
+setInterval(refrescarBotonEnviar, 1000);
+  // ARRANQUE
+  cargarCatalogo().catch(err => {
+    console.error("Error cargando catálogo:", err);
+    if (msg) {
+      msg.textContent = "❌ Error cargando catálogo de vehículos";
+      msg.style.color = "crimson";
+    }
+  });
+// ✅ Estado inicial al final (cuando YA existe todo)
+function cerrarDropdownModelo() {
+  if (modeloList) modeloList.style.display = "none";
+  if (modeloPrev) modeloPrev.style.display = "none";
+}
+
+function clickDentroModelo(target) {
+  return (
+    modeloInput?.contains(target) ||
+    modeloList?.contains(target) ||
+    modeloPrev?.contains(target)
+  );
+}
+
+// Click fuera => cerrar
+document.addEventListener("mousedown", (e) => {
+  if (!clickDentroModelo(e.target)) cerrarDropdownModelo();
+});
+
+// ESC => cerrar
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") cerrarDropdownModelo();
+});
+
+
+toggleModeloManual();
+actualizarPresupuestoITP();
+actualizarNecesariosPresupuesto();
+refrescarBotonEnviar();
+aplicarModoMarcaPorTipo();
+aplicarModoCombustibleCilindrada();
+aplicarVisibilidadFichaTecnica();
+
+
+function getTipoVehiculoSeleccionado(){
+  const r = document.querySelector('input[name="tipoVehiculo"]:checked');
+  return (r?.value || "COCHE").toUpperCase(); // "COCHE" o "MOTO"
+}
+
+function getMarcaFinal(){
+  const tipo = getTipoVehiculoSeleccionado();
+  if (tipo === "MOTO") {
+    return (document.getElementById("marcaLibre")?.value || "").trim().toUpperCase();
+  }
+  return (document.getElementById("marca")?.value || "").trim().toUpperCase();
+}
+
+function aplicarModoMarcaPorTipo(){
+  const tipo = getTipoVehiculoSeleccionado();
+
+  const marcaSel = document.getElementById("marca");       // select coche
+  const marcaInp = document.getElementById("marcaLibre");  // input moto
+
+  if (!marcaSel || !marcaInp) return;
+
+  if (tipo === "MOTO") {
+    // mostrar input libre
+    marcaSel.style.display = "none";
+    marcaSel.disabled = true;
+    marcaSel.required = false;
+
+    marcaInp.style.display = "block";
+    marcaInp.disabled = false;
+    marcaInp.required = true;
+
+    // 🔴 opcional: si quieres resetear dependencias de coche
+    // (porque moto va por otro flujo)
+    // resetCombustibleModelo();
+  } else {
+    // mostrar select catálogo
+    marcaInp.style.display = "none";
+    marcaInp.disabled = true;
+    marcaInp.required = false;
+
+    marcaSel.style.display = "block";
+    marcaSel.disabled = false;
+    marcaSel.required = true;
+  }
+
+  // refrescos UI
+  actualizarNecesariosPresupuesto?.();
+  refrescarBotonEnviar?.();
+}
+
+const emailInput = document.getElementById("emailContacto");
+const emailMsg   = document.getElementById("emailMsg");
+
+function validarEmail(email) {
+  const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return regex.test(email);
+}
+
+function resetEmailEstado() {
+  if (!emailInput) return;
+  emailInput.style.border = "1px solid #d0d0d0";
+  if (emailMsg) emailMsg.textContent = "";
+}
+
+function mostrarEmailValido() {
+  emailInput.style.border = "2px solid #16a34a";
+  if (emailMsg) {
+    emailMsg.textContent = "✓ Email válido";
+    emailMsg.style.color = "#16a34a";
+  }
+}
+
+function mostrarEmailInvalido() {
+  emailInput.style.border = "2px solid crimson";
+  if (emailMsg) {
+    emailMsg.textContent = "❌ Email no válido";
+    emailMsg.style.color = "crimson";
+  }
+}
+
+// ✅ SOLO valida cuando sales del campo (blur)
+emailInput?.addEventListener("blur", () => {
+  const email = (emailInput.value || "").trim();
+
+  if (!email) {
+    resetEmailEstado();
+    actualizarPresupuestoITP(); // ✅ AÑADE ESTO
+    return;
+  }
+
+  if (validarEmail(email)) mostrarEmailValido();
+  else mostrarEmailInvalido();
+
+  actualizarPresupuestoITP();   // ✅ AÑADE ESTO
+});
+
+emailInput?.addEventListener("input", () => {
+  resetEmailEstado();
+  actualizarPresupuestoITP();   // ✅ AÑADE ESTO (opcional pero recomendado)
+});
+
+function aplicarModoCombustibleCilindrada(){
+  const tipo = getTipoVehiculoSeleccionado(); // "COCHE" o "MOTO"
+
+  if (!wrapComb || !wrapCil) return;
+
+  if (tipo === "MOTO") {
+    // ✅ MOTO: mostrar cilindrada, ocultar combustible
+    wrapComb.style.display = "none";
+    if (combSel) {
+      combSel.value = "";
+      combSel.disabled = true;
+      combSel.required = false;
+    }
+
+    wrapCil.style.display = "block";
+    if (cilSel) {
+      cilSel.disabled = false;
+      cilSel.required = true;
+    }
+
+    // 🔴 Moto no usa catálogo coche -> limpia modelo/ficha para evitar arrastres
+    // (si moto va por marca libre + sin catálogo)
+    // ✅ MOTO: modelo en texto libre
+modeloSeleccionado = null;
+
+if (modeloInput) {
+  modeloInput.disabled = false;
+  modeloInput.value = "";
+  modeloInput.placeholder = "Introduce el modelo";
+  modeloInput.dataset.selected = "1"; // lo damos por válido si hay texto
+}
+
+// por si acaso, que no aparezca el dropdown
+if (modeloList) modeloList.style.display = "none";
+if (modeloPrev) modeloPrev.style.display = "none";
+
+// elimina handlers del modo coche (si venían puestos)
+if (modeloInput) {
+  modeloInput.onfocus = null;
+  modeloInput.onclick = null;
+  modeloInput.oninput = null;
+  modeloInput.onblur  = null;
+}
+
+    ocultarFicha();
+
+  } else {
+    // ✅ COCHE: mostrar combustible, ocultar cilindrada
+    wrapCil.style.display = "none";
+    if (cilSel) {
+      cilSel.value = "";
+      cilSel.disabled = true;
+      cilSel.required = false;
+    }
+
+    wrapComb.style.display = "block";
+    if (combSel) {
+      combSel.disabled = false;
+      combSel.required = true;
+    }
+  }
+
+  actualizarPresupuestoITP?.();
+  actualizarNecesariosPresupuesto?.();
+  refrescarBotonEnviar?.();
+}
+function aplicarVisibilidadFichaTecnica(){
+  const tipo = getTipoVehiculoSeleccionado();
+  if (!fichaWrap) return;
+
+  if (tipo === "MOTO") {
+    fichaWrap.style.display = "none";
+
+    // ✅ En moto: modelo ES TEXTO LIBRE y debe estar habilitado
+    if (modeloInput) {
+      modeloInput.disabled = false;
+      modeloInput.placeholder = "Introduce el modelo";
+      // NO borro value aquí para no fastidiar al usuario mientras escribe
+    }
+
+    if (modeloList) modeloList.style.display = "none";
+    if (modeloPrev) modeloPrev.style.display = "none";
+    return;
+  }
+
+  // coche: nada, la ficha la maneja renderFicha()
+}
+
+function seleccionarVehiculo(tipo) {
+  const coche = document.getElementById('card-coche');
+  const moto = document.getElementById('card-moto');
+  const textCoche = document.getElementById('text-coche');
+  const textMoto = document.getElementById('text-moto');
+
+  // Marcar el radio correspondiente (por si luego lo lees)
+  const radios = document.getElementsByName("tipoVehiculo");
+  radios.forEach(r => r.checked = (tipo === "coche" ? r.value === "COCHE" : r.value === "MOTO"));
+
+  if (tipo === 'coche') {
+    coche.style.border = '2px solid #5d327a';
+    coche.style.boxShadow = '0 8px 18px rgba(74,53,132,.18)';
+    textCoche.style.background = '#5d327a';
+    textCoche.style.color = '#fff';
+
+    moto.style.border = '2px solid #e5e7eb';
+    moto.style.boxShadow = 'none';
+    textMoto.style.background = '#f3f4f6';
+    textMoto.style.color = '#111';
+    activarModeloCoche();
+    document.getElementById('wrapCombustible').style.display = 'block';
+    document.getElementById('wrapCilindrada').style.display = 'none';
+  } else {
+    moto.style.border = '2px solid #5d327a';
+    moto.style.boxShadow = '0 8px 18px rgba(74,53,132,.18)';
+    textMoto.style.background = '#5d327a';
+    textMoto.style.color = '#fff';
+
+    coche.style.border = '2px solid #e5e7eb';
+    coche.style.boxShadow = 'none';
+    textCoche.style.background = '#f3f4f6';
+    textCoche.style.color = '#111';
+    activarModeloMoto();
+    document.getElementById('wrapCombustible').style.display = 'none';
+    document.getElementById('wrapCilindrada').style.display = 'block';
+  }
+    aplicarModoMarcaPorTipo();
+aplicarModoCombustibleCilindrada();
+aplicarVisibilidadFichaTecnica();
+actualizarTipoGestionVisual();
+}
+function getValorAjustadoMoto(ccNum){
+  const base = getValorBaseMotoPorCC(ccNum);
+  if (!base) return null;
+
+  if (!fechaISO) return base;
+
+  const refDate = getFechaReferenciaDepreciacion();
+  const aniosUso = calcularAniosUso(fechaISO, refDate);
+  if (aniosUso === null) return base;
+
+  const pct = porcentajePorAniosUso(aniosUso);
+  return Math.round(base * (pct / 100));
+}
+
+function getValorBaseMotoPorCC(ccNum){
+  if (!Number.isFinite(ccNum)) return null;
+
+  const tramo = TABLA_VALOR_MOTO_2026.find(t =>
+    ccNum >= t.min && ccNum <= t.max
+  );
+
+  return tramo ? tramo.valor : null;
+}
+
+function getValorBaseMotoPorTramo(tramo){
+  const v = MAP_VALOR_MOTO_2026_TRAMO[String(tramo || "").trim()];
+  return Number.isFinite(v) ? v : null;
+}
+
+function getValorAjustadoMotoPorTramo(tramo){
+  const base = getValorBaseMotoPorTramo(tramo);
+  if (!base) return null;
+
+  if (!fechaISO) return base;
+
+  const refDate = getFechaReferenciaDepreciacion();
+  const aniosUso = calcularAniosUso(fechaISO, refDate);
+  if (aniosUso === null) return base;
+
+  const pct = porcentajePorAniosUso(aniosUso);
+  return Math.round(base * (pct / 100));
+}
+
+function getTipoGestionAuto() {
+  const tipoVeh = getTipoVehiculoSeleccionado(); // "MOTO" | "COCHE"
+
+  if (tipoVeh === "MOTO") {
+    return {
+      label: "TRANSFERENCIA MOTO TR4",
+      deal: "16790",  // Transferencia MOTO (Deal)
+      lead: "23926"   // Transferencia MOTO (Lead)
+    };
+  }
+
+  // 🚗 COCHE (por defecto)
+  return {
+    label: "TRANSFERENCIA TURISMO TR1",
+    deal: "1712",   // Transferencia TURISMO (Deal)
+    lead: "23920"   // Transferencia TURISMO (Lead)
+  };
+}
+
+function getCilindradaMotoBitrixId(){
+  const v = (document.getElementById("cilindrada")?.value || "").trim();
+  return MAP_CILINDRADA_MOTO_BITRIX[v] || "";
+}
+
+function getCilindradaMotoLeadBitrixId(){
+  const v = (document.getElementById("cilindrada")?.value || "").trim();
+  return MAP_CILINDRADA_MOTO_LEAD_BITRIX[v] || "";
+}
+
+function actualizarTipoGestionVisual() {
+  const tipoVeh = getTipoVehiculoSeleccionado(); // "COCHE" o "MOTO"
+  const sel = document.getElementById("tipoGestion");
+  if (!sel) return;
+
+  if (tipoVeh === "MOTO") {
+    sel.value = "TRANSFERENCIA MOTO TR4";
+  } else {
+    sel.value = "TRANSFERENCIA TURISMO TR1";
+  }
+}
+
+function activarModeloCoche() {
+  const input = document.getElementById('modeloInput');
+  const lista = document.getElementById('modeloList');
+  const preview = document.getElementById('modeloPreview');
+  const chkNoLista = document.getElementById('modeloNoLista');
+
+  input.value = '';
+  input.disabled = true;
+  input.placeholder = 'Selecciona modelo…';
+
+  lista.style.display = 'block';
+  preview.style.display = 'none';
+
+  chkNoLista.checked = false;
+  chkNoLista.parentElement.style.display = 'flex';
+}
+function activarModeloMoto() {
+  const input = document.getElementById('modeloInput');
+  const lista = document.getElementById('modeloList');
+  const preview = document.getElementById('modeloPreview');
+  const chkNoLista = document.getElementById('modeloNoLista');
+
+  input.disabled = false;
+  input.value = '';
+  input.placeholder = 'Introduce el modelo';
+
+  lista.style.display = 'none';
+  preview.style.display = 'none';
+
+  chkNoLista.checked = false;
+  chkNoLista.parentElement.style.display = 'none';
+}
+// =====================================================
+// SPA 1264: Crear item cuando ya hay presupuesto pintado
+// (NO redeclarar txt() ni _spaTimer porque ya existen en el HTML)
+// =====================================================
+
+let _spaLastKey = null;
+
+// helper solo para inputs (txt() ya existe en tu HTML)
+const spaVal = (id) => (document.getElementById(id)?.value || "").trim();
+
+function programarRegistroSPAPresupuesto() {
+  clearTimeout(_spaTimer); // _spaTimer ya existe en tu HTML
+
+  _spaTimer = setTimeout(() => {
+    registrarItemSPAPresupuesto1264()
+      .then(id => console.log("[SPA] ✅ Item creado OK. ID:", id))
+      .catch(err => console.error("[SPA] ❌ Error creando item:", err));
+  }, 600);
+}
+
+async function registrarItemSPAPresupuesto1264() {
+  if (!contactoOkParaCalculos()) return null;
+
+  const email    = spaVal("emailContacto").toLowerCase();
+  const telefono = spaVal("telefonoContacto");
+  const matricula = spaVal("matriculaVehiculo").toUpperCase().replace(/\s+/g, "");
+
+let fechaPrimeraMatriculacion =
+  (typeof fechaISO !== "undefined" && (fechaISO || "").trim())
+    ? (fechaISO || "").trim()
+    : spaVal("fechaInput");
+
+// 👉 Convertir de YYYY-MM-DD a DD-MM-YYYY
+if (fechaPrimeraMatriculacion && fechaPrimeraMatriculacion.includes("-")) {
+  const [yyyy, mm, dd] = fechaPrimeraMatriculacion.split("-");
+  if (yyyy && mm && dd) {
+    fechaPrimeraMatriculacion = `${dd}-${mm}-${yyyy}`;
+  }
+}
+
+  const tipoVeh = (typeof getTipoVehiculoSeleccionado === "function")
+    ? getTipoVehiculoSeleccionado()
+    : "COCHE";
+
+  const marca = (tipoVeh === "MOTO") ? spaVal("marcaLibre") : spaVal("marca");
+  const combustible = (tipoVeh === "MOTO") ? "" : spaVal("combustible");
+
+  const esManual = (typeof modoManualActivo === "function") ? modoManualActivo() : false;
+  const modelo = esManual ? spaVal("modeloManual") : spaVal("modeloInput");
+  const precioContrato = spaVal("precioContrato");
+
+  // FICHA TÉCNICA (lo que ya está pintado en pantalla)
+  const valoracionSegunUso = txt("ft_valor_ajustado", ""); // 207
+  const valoracionBase     = txt("ft_valor_base", "");     // 208
+  const potenciaKW         = txt("ft_kw", "");             // 209
+  const potenciaCV         = txt("ft_cv", "");             // 210
+  const potenciaFiscalCVF  = txt("ft_cvf", "");            // 211
+  const cilindradaFT       = txt("ft_cc", "");             // 204
+  const cilindros          = txt("ft_cil", "");            // 212
+  const periodoComercial   = txt("ft_periodo", "");        // 214
+  const aniosUsoPct        = txt("ft_uso_pct", "");        // 213
+
+  // DATOS TRÁMITE
+  const tipoGestion        = spaVal("tipoGestion");
+  const casosConcretos     = spaVal("casosConcretos");
+  const sexoComprador      = spaVal("sexo");
+  const sexoVendedor       = spaVal("sexoVendedor");
+  const autonomoVendedor   = document.getElementById("autonomoVendedor")?.checked ? "SI" : "NO";
+  const provinciaComprador = spaVal("provinciaComprador");
+
+  // COSTES (panel)
+  const itpPorcentaje  = txt("coste_itp_tipo", "");
+  // ITP valor REAL (lo que ves como 50.352,00€)
+const itpValorTxt = (document.getElementById("coste_itp")?.textContent || "").trim();
+  const tasasDGT       = txt("coste_tasas_dgt_total", "");
+  const gastosFueraCYL = txt("itp_gastos_fuera_cyl", "");
+  const gestionHervas  = txt("itp_gestion_hervas", "");
+  const iva            = txt("itp_iva_gestion_hervas", "");
+  const total          = txt("itp_total", "");
+
+  // Anti-duplicados
+  const key = [
+    email, telefono, matricula, fechaPrimeraMatriculacion,
+    tipoVeh, marca, modelo, combustible, precioContrato,
+    valoracionSegunUso, valoracionBase, potenciaKW, potenciaCV, potenciaFiscalCVF, cilindradaFT,
+    cilindros, periodoComercial, aniosUsoPct,
+    tipoGestion, casosConcretos, sexoComprador, sexoVendedor, autonomoVendedor, provinciaComprador,
+    itpPorcentaje, itpValorTxt, tasasDGT, gastosFueraCYL, gestionHervas, iva, total
+  ].join("|");
+
+  if (_spaLastKey === key) return null;
+  _spaLastKey = key;
+
+  const fields = {
+    title: `Presupuesto ${matricula || "SIN MATRÍCULA"} ${new Date().toISOString().slice(0,10)}`,
+
+    // 100-101
+    ufCrm192_1770914307: email,
+    ufCrm192_1770916175: telefono,
+
+    // 200-206
+    ufCrm192_1770916205: matricula,
+    ufCrm192_1770916261: marca,
+    ufCrm192_1771233853: fechaPrimeraMatriculacion,
+    ufCrm192_1770916301: combustible,
+    ufCrm192_1770916342: getCilindradaSeleccionada(),
+    ufCrm192_1770973658: modelo,
+    ufCrm192_1770916404: precioContrato,
+
+    // 207-214
+    ufCrm192_1770968180: valoracionSegunUso,
+    ufCrm192_1770968328: valoracionBase,
+    ufCrm192_1770968343: (esManual ? spaVal("kwManual") : potenciaKW),
+    ufCrm192_1770968390: potenciaCV,
+    ufCrm192_1770973853: (esManual ? spaVal("cvfManual") : potenciaFiscalCVF),
+    ufCrm192_1770968578: cilindros,
+    ufCrm192_1770968643: aniosUsoPct,
+    ufCrm192_1770968617: periodoComercial,
+
+    // 300-305
+    ufCrm192_1770968702: tipoGestion,
+    ufCrm192_1770968752: casosConcretos,
+    ufCrm192_1770968777: sexoComprador,
+    ufCrm192_1770968799: sexoVendedor,
+    ufCrm192_1770968822: autonomoVendedor,
+    ufCrm192_1770968847: provinciaComprador,
+
+    // 400-406
+    ufCrm192_1770968917: itpPorcentaje,
+    ufCrm192_1770968957: itpValorTxt,
+    ufCrm192_1770968989: "61,45",
+    ufCrm192_1770969014: gastosFueraCYL,
+    ufCrm192_1770969042: gestionHervas,
+    ufCrm192_1770969095: iva,
+    ufCrm192_1770969110: total,
+  };
+
+  // limpia vacíos
+  for (const k of Object.keys(fields)) {
+    const v = fields[k];
+    if (v == null || String(v).trim() === "" || v === "—") delete fields[k];
+  }
+
+  const url = restBase + "crm.item.add.json";
+  const p = new URLSearchParams();
+  p.set("entityTypeId", "1264");
+  for (const [k, v] of Object.entries(fields)) p.set(`fields[${k}]`, v);
+
+  const r = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: p.toString()
+  });
+
+  const j = await r.json();
+  if (j.error) throw new Error(j.error_description || j.error);
+  return j.result?.item?.id || j.result?.id || j.result;
+}
+
+debugLeadStatuses();
+</script>
+<div id="builderwidget-3" class="builder"><!-- Builder #builderwidget-3 -->
+<div class="uk-section-secondary uk-preserve-color uk-section uk-section-small uk-padding-remove-bottom">
+                                <div class="uk-container uk-container-expand">                
+                    <div class="uk-grid tm-grid-expand uk-child-width-1-1 uk-margin-small uk-margin-remove-bottom">
+<div class="uk-width-1-1">
+    <h6 class="uk-h6 uk-margin-small uk-margin-remove-bottom uk-text-center">        CONTACTA CON NOSOTROS    </h6>
+</div></div><div class="uk-grid tm-grid-expand uk-grid-collapse uk-margin-small uk-margin-remove-top" uk-grid="">
+<div class="uk-grid-item-match uk-width-1-2@s uk-width-1-4@m uk-first-column">
+        <div class="uk-tile-default uk-tile  uk-tile-xsmall">    
+<h6 class="uk-h6 uk-heading-divider uk-text-primary uk-margin-small uk-margin-remove-bottom uk-width-medium@m uk-margin-auto">        OFICINA    </h6>
+<ul class="uk-list">
+                <li class="el-item">            <div class="el-content uk-panel"><a href="https://www.google.com/maps/place/HERV%C3%81S+-+Asesor%C3%ADa+y+Gestor%C3%ADa/@42.3417504,-3.7030438,15z/data=!4m5!3m4!1s0x0:0x33f1fcd99474dc97!8m2!3d42.3417504!4d-3.7030438" target="_blank" class="el-link uk-margin-remove-last-child"><p><span style="color: #808080;">Calle Cardenal Segura, 19 Bajo</span></p>
+<p><span style="color: #808080;">09003 Burgos</span></p></a></div>        </li>        
+    </ul>
+        </div>    
+</div>
+<div class="uk-grid-item-match uk-width-1-2@s uk-width-1-4@m">
+        <div class="uk-tile-default uk-tile  uk-tile-xsmall">    
+<h6 class="uk-h6 uk-heading-divider uk-text-primary uk-margin-small uk-margin-remove-bottom uk-width-medium@m uk-margin-auto">        TELÉFONO y WHATSAPP    </h6>
+<ul class="uk-list">
+    
+    
+                <li class="el-item">            <div class="el-content uk-panel"><a href="tel:+34947202049" class="el-link uk-margin-remove-last-child"><span style="color: #808080;">947 20 20 49</span></a></div>        </li>        
+    </ul>
+<h6 class="uk-h6 uk-heading-divider uk-text-primary uk-margin-small uk-margin-remove-bottom uk-width-medium@m uk-margin-auto">        EMAIL    </h6>
+<ul class="uk-list">
+    
+    
+                <li class="el-item">            <div class="el-content uk-panel"><a href="mailto:info@hervas.com" class="el-link uk-margin-remove-last-child"><span style="color: #808080;">info@hervas.com</span></a></div>        </li>        
+    </ul>
+        </div>    
+</div>
+<div class="uk-grid-item-match uk-width-1-2@s uk-width-1-4@m">
+        <div class="uk-tile-default uk-tile  uk-tile-xsmall">    
+<h6 class="uk-h6 uk-heading-divider uk-text-primary uk-margin-small uk-margin-remove-bottom uk-width-medium@m uk-margin-auto">        HORARIO    </h6>
+<ul class="uk-list uk-margin-remove-vertical uk-width-xlarge uk-text-left">        <li class="el-item">
+
+    <div class="uk-child-width-auto uk-grid-small uk-grid" uk-grid="">        <div class="uk-width-expand uk-first-column">
+                        <div class="el-meta">L - J</div>            
+        </div>        <div>
+
+            
+            <div class="el-content uk-panel uk-text-meta"><p style="text-align: right;"><span style="color: #808080;">8:30 - 14:00</span><br><span style="color: #808080;">15:30 - 18:00</span></p></div>
+            
+        </div>
+    </div>
+</li>
+        <li class="el-item">
+
+    <div class="uk-child-width-auto uk-grid-small uk-grid" uk-grid="">        <div class="uk-width-expand uk-first-column">
+                        <div class="el-meta">V</div>            
+            
+            
+        </div>        <div>
+
+            
+            <div class="el-content uk-panel uk-text-meta"><p style="text-align: right;"><span style="color: #808080;">8:30 - 15:00</span></p></div>
+            
+        </div>
+    </div>
+</li>
+    </ul>
+                
+            
+        
+        </div>    
+</div>
+<div class="uk-grid-item-match uk-width-1-2@s uk-width-1-4@m">
+        <div class="uk-tile-default uk-tile  uk-tile-xsmall">    
+        
+            
+            
+            
+                
+                    
+<h6 class="uk-h6 uk-heading-divider uk-text-primary uk-margin-small uk-margin-remove-bottom uk-width-medium@m uk-margin-auto">        REDES SOCIALES    </h6>
+<div class="uk-position-relative uk-margin uk-margin-remove-top uk-text-left" style="left: 70px;" uk-scrollspy="target: [uk-scrollspy-class];">    <ul class="uk-child-width-auto uk-grid-small uk-flex-inline uk-flex-middle uk-grid" uk-grid="">
+            <li class="el-item uk-first-column">
+<a class="el-link uk-icon-link" href="https://twitter.com/Hervas_Asesores" target="_blank" rel="noreferrer"><span uk-icon="icon: twitter;" class="uk-icon"><svg width="20" height="20" viewBox="0 0 20 20"><path d="m15.08,2.1h2.68l-5.89,6.71,6.88,9.1h-5.4l-4.23-5.53-4.84,5.53H1.59l6.24-7.18L1.24,2.1h5.54l3.82,5.05,4.48-5.05Zm-.94,14.23h1.48L6,3.61h-1.6l9.73,12.71h0Z"></path></svg></span></a></li>
+            <li class="el-item">
+<a class="el-link uk-icon-link" href="https://www.facebook.com/hervasasesores" target="_blank" rel="noreferrer"><span uk-icon="icon: facebook;" class="uk-icon"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M11,10h2.6l0.4-3H11V5.3c0-0.9,0.2-1.5,1.5-1.5H14V1.1c-0.3,0-1-0.1-2.1-0.1C9.6,1,8,2.4,8,5v2H5.5v3H8v8h3V10z"></path></svg></span></a></li>
+            <li class="el-item">
+<a class="el-link uk-icon-link" href="https://es.linkedin.com/company/hervas-asesores" target="_blank" rel="noreferrer"><span uk-icon="icon: linkedin;" class="uk-icon"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M5.77,17.89 L5.77,7.17 L2.21,7.17 L2.21,17.89 L5.77,17.89 L5.77,17.89 Z M3.99,5.71 C5.23,5.71 6.01,4.89 6.01,3.86 C5.99,2.8 5.24,2 4.02,2 C2.8,2 2,2.8 2,3.85 C2,4.88 2.77,5.7 3.97,5.7 L3.99,5.7 L3.99,5.71 L3.99,5.71 Z"></path><path d="M7.75,17.89 L11.31,17.89 L11.31,11.9 C11.31,11.58 11.33,11.26 11.43,11.03 C11.69,10.39 12.27,9.73 13.26,9.73 C14.55,9.73 15.06,10.71 15.06,12.15 L15.06,17.89 L18.62,17.89 L18.62,11.74 C18.62,8.45 16.86,6.92 14.52,6.92 C12.6,6.92 11.75,7.99 11.28,8.73 L11.3,8.73 L11.3,7.17 L7.75,7.17 C7.79,8.17 7.75,17.89 7.75,17.89 L7.75,17.89 L7.75,17.89 Z"></path></svg></span></a></li>
+            <li class="el-item">
+<a class="el-link uk-icon-link" href="https://www.instagram.com/hervas_asesores/" target="_blank" rel="noreferrer"><span uk-icon="icon: instagram;" class="uk-icon"><svg width="20" height="20" viewBox="0 0 20 20"><path d="M13.55,1H6.46C3.45,1,1,3.44,1,6.44v7.12c0,3,2.45,5.44,5.46,5.44h7.08c3.02,0,5.46-2.44,5.46-5.44V6.44 C19.01,3.44,16.56,1,13.55,1z M17.5,14c0,1.93-1.57,3.5-3.5,3.5H6c-1.93,0-3.5-1.57-3.5-3.5V6c0-1.93,1.57-3.5,3.5-3.5h8 c1.93,0,3.5,1.57,3.5,3.5V14z"></path><circle cx="14.87" cy="5.26" r="1.09"></circle><path d="M10.03,5.45c-2.55,0-4.63,2.06-4.63,4.6c0,2.55,2.07,4.61,4.63,4.61c2.56,0,4.63-2.061,4.63-4.61 C14.65,7.51,12.58,5.45,10.03,5.45L10.03,5.45L10.03,5.45z M10.08,13c-1.66,0-3-1.34-3-2.99c0-1.65,1.34-2.99,3-2.99s3,1.34,3,2.99 C13.08,11.66,11.74,13,10.08,13L10.08,13L10.08,13z"></path></svg></span></a></li>
+    
+    </ul></div>
+<h6 class="uk-h6 uk-heading-divider uk-text-primary uk-margin-small uk-margin-remove-bottom uk-width-medium@m uk-margin-auto">        PAGOS    </h6>
+<div class="uk-position-relative uk-margin" style="left: 70px;">
+        <picture>
+<source type="image/webp" srcset="https://hervas.com/wp-content/themes/yootheme/cache/ce/descarga-1-e1732114301547-ceb5c812.webp 150w" sizes="(min-width: 150px) 150px">
+<img src="https://hervas.com/wp-content/themes/yootheme/cache/f9/descarga-1-e1732114301547-f9608858.png" width="150" height="48" class="el-image" alt="" loading="lazy">
+</picture>    
+    
+</div>        </div>    
+</div></div>
+                                </div>                
+            
+        
+    
+</div></div>
+<div id="builderwidget-4" class="builder"><!-- Builder #builderwidget-4 -->
+<div class="uk-section-default uk-section uk-padding-remove-top uk-padding-remove-bottom">
+    
+        
+        
+        
+            
+                                <div class="uk-container uk-container-expand">                
+                    <div class="uk-grid tm-grid-expand uk-grid-collapse uk-margin-remove-vertical" uk-grid="">
+<div class="uk-grid-item-match uk-width-1-3@m uk-first-column">
+        <div class="uk-tile-secondary uk-tile  uk-tile-xsmall">    
+        
+            
+            
+            
+                
+                    
+<div class="uk-margin">
+        <picture>
+<source type="image/webp" srcset="https://hervas.com/wp-content/themes/yootheme/cache/3e/logo-blanco-3e262578.webp 216w, https://hervas.com/wp-content/themes/yootheme/cache/a8/logo-blanco-a8e6bb99.webp 431w, /wp-content/themes/yootheme/cache/42/logo-blanco-426066fb.webp 432w" sizes="(min-width: 216px) 216px">
+<img src="https://hervas.com/wp-content/themes/yootheme/cache/ce/logo-blanco-cebf842a.png" width="216" height="75" class="el-image" alt="" loading="lazy">
+</picture>    
+    
+</div>
+                
+            
+        
+        </div>    
+</div>
+<div class="uk-grid-item-match uk-width-1-3@m">
+        <div class="uk-tile-secondary uk-tile  uk-tile-xsmall uk-flex uk-flex-middle">    
+        
+            
+            
+                        <div class="uk-panel uk-width-1-1">            
+                
+                    
+<h6 class="uk-h6 uk-text-center">        </h6><h5 style="text-align: center;">ASESORÍA Y GESTORÍA</h5>    
+                
+                        </div>            
+        
+        </div>    
+</div>
+<div class="uk-grid-item-match uk-width-1-3@m">
+        <div class="uk-tile-secondary uk-tile  uk-tile-xsmall uk-flex uk-flex-middle">    
+        
+            
+            
+                        <div class="uk-panel uk-width-1-1">            
+                
+                    
+<div class="uk-margin uk-text-center">
+        <picture>
+<source type="image/webp" srcset="https://hervas.com/wp-content/themes/yootheme/cache/9d/certificaciones3-e1663691502369-9d80865b.webp 73w, https://hervas.com/wp-content/themes/yootheme/cache/a4/certificaciones3-e1663691502369-a46f957e.webp 93w" sizes="(min-width: 73px) 73px">
+<img src="https://hervas.com/wp-content/themes/yootheme/cache/83/certificaciones3-e1663691502369-83f86e6e.png" width="73" height="75" class="el-image" alt="" loading="lazy">
+</picture>    
+    
+</div>
+                
+                        </div>            
+        
+        </div>    
+</div></div><div class="uk-grid tm-grid-expand uk-child-width-1-1 uk-margin-remove-vertical">
+<div class="uk-grid-item-match uk-width-1-1@m">
+        <div class="uk-tile-secondary uk-tile uk-padding-remove">    
+        
+            
+            
+            
+                
+                    
+<h6 class="uk-h6 uk-margin-remove-top uk-text-center">        <small>CALLE CARDENAL SEGURA 19, 09003 BURGOS info@hervas.com 947 20 20 49</small> |&nbsp;<small><a href="https://hervas.com/legal/aviso-legal/">Aviso legal</a> | <a href="https://hervas.com/legal/terminos-y-condiciones/">Terminos y Condiciones</a> |</small>    </h6>
+                
+            
+        
+        </div>    
+</div></div>
+                                </div>
+</div></div>
+  </body>
+</html>
