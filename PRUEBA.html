@@ -1986,7 +1986,7 @@ const getCil = (m) => getNum(
   const getPeriodo = m => {
     const i = extraerAnio(m?.inicio_periodo);
     const f = extraerAnio(m?.fin_periodo);
-    return (!i && !f) ? "—" : `${i || "?"}-${f || "0"}`;
+    return (!i && !f) ? "—" : `${i || "?"}-${f || "actualidad"}`;
   };
 
   const getValorRaw = m => {
@@ -2103,7 +2103,7 @@ const aniosUso = calcularAniosUso(fechaISO, refDate);
     ftKw.textContent      = getKW(modeloSeleccionado);
     ftCv.textContent      = getCV(modeloSeleccionado);
     ftCvf.textContent     = getCVF(modeloSeleccionado);
-    const esElectrico = (combSel.value === "E"); // según tu tabla, E = Eléctrico
+    const esElectrico = (combSel.value === "E" || combSel.value === "Elc"); // según tu tabla, E = Eléctrico
 ftCc.textContent  = getCC(modeloSeleccionado) === "—" && esElectrico ? "No aplica" : getCC(modeloSeleccionado);
 ftCil.textContent = getCil(modeloSeleccionado) === "—" && esElectrico ? "No aplica" : getCil(modeloSeleccionado);
 
@@ -2968,7 +2968,9 @@ if (tipoVeh === "MOTO") {
   let aniosUsoITP = null;
 
   if (tipoVeh === "MOTO") {
-    ccNumITP = parseCCtoNumber(cilSel?.value);
+    ccNumITP = ({ "HASTA_50":50, "50_01_75":75, "75_01_125":125, "125_01_150":150, "150_01_200":200, "200_01_250":250,
+      "250_01_350":350, "350_01_450":450, "450_01_550":550, "550_01_750":750, "750_01_1000":999, "1000_01_1200":1198
+    })[cilSel?.value] ?? parseCCtoNumber(cilSel?.value); // cilindrada del tramo; el abierto (>1200) se queda como estaba
     if (fechaISO) {
       aniosUsoITP = calcularAniosUso(fechaISO, getFechaReferenciaDepreciacion());
     }
