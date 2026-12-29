@@ -547,7 +547,7 @@
                       </div>
 
                       <div style="border-bottom:1px solid rgba(0,0,0,.05);padding-bottom:10px;">
-                        <div style="font-size:12px;color:#555;font-weight:500;">Valor base 2026 (€)</div>
+                        <div style="font-size:12px;color:#555;font-weight:500;">Valor base <span id="ft_anio_tablas">2026</span> (€)</div>
                         <div id="ft_valor_base" style="font-size:16px;font-weight:600;color:#111;"></div>
                       </div>
 
@@ -1458,7 +1458,21 @@ const MAP_CILINDRADA_MOTO_LEAD_BITRIX = {
   "1200_01_INF":"58478"
 };
 
-// ✅ Valor Hacienda Moto 2026 por TRAMO (según el value del <select>)
+// ====== AÑO DE LAS TABLAS DE HACIENDA ======
+// 2027 (Orden HAC/1394/2026) desde el 1 de enero de 2027 (fecha local); antes, 2026.
+// Solo para pruebas en local (localhost, 127.0.0.1 o file:): ?tablas=2026 o ?tablas=2027
+function getAnioTablas(ahora, loc){
+  const esLocal = loc.protocol === "file:" || loc.hostname === "localhost" || loc.hostname === "127.0.0.1";
+  if (esLocal) {
+    const forzado = new URLSearchParams(loc.search).get("tablas");
+    if (forzado === "2026" || forzado === "2027") return Number(forzado);
+  }
+  return ahora.getFullYear() >= 2027 ? 2027 : 2026;
+}
+const ANIO_TABLAS = getAnioTablas(new Date(), window.location);
+document.getElementById("ft_anio_tablas").textContent = ANIO_TABLAS;
+
+// ✅ Valor Hacienda Moto por TRAMO (según el value del <select>)
 const MAP_VALOR_MOTO_2026_TRAMO = {
   "HASTA_50":     950,
   "50_01_75":     1150,
@@ -1474,6 +1488,22 @@ const MAP_VALOR_MOTO_2026_TRAMO = {
   "1000_01_1200": 12550,
   "1200_01_INF":  15500
 };
+const MAP_VALOR_MOTO_2027_TRAMO = {
+  "HASTA_50":     950,
+  "50_01_75":     1150,
+  "75_01_125":    1650,
+  "125_01_150":   1750,
+  "150_01_200":   1950,
+  "200_01_250":   2300,
+  "250_01_350":   3150,
+  "350_01_450":   3850,
+  "450_01_550":   4200,
+  "550_01_750":   6800,
+  "750_01_1000":  10150,
+  "1000_01_1200": 12750,
+  "1200_01_INF":  15750
+};
+const MAP_VALOR_MOTO_TRAMO = ANIO_TABLAS === 2027 ? MAP_VALOR_MOTO_2027_TRAMO : MAP_VALOR_MOTO_2026_TRAMO;
 // ====== MAPA tipo de gestión (texto) -> ID Bitrix ======
 const MAP_TIPO_GESTION_BITRIX = {
   "NOTIFICACION NOT": "1714",
@@ -1609,6 +1639,22 @@ const TABLA_VALOR_MOTO_2026 = [
   { min: 1000.01,max: 1200,valor: 12550 },
   { min: 1200.01,max: Infinity, valor: 15500 }
 ];
+const TABLA_VALOR_MOTO_2027 = [
+  { min: 0,    max: 50,   valor: 950 },
+  { min: 50.01,max: 75,   valor: 1150 },
+  { min: 75.01,max: 125,  valor: 1650 },
+  { min: 125.01,max: 150, valor: 1750 },
+  { min: 150.01,max: 200, valor: 1950 },
+  { min: 200.01,max: 250, valor: 2300 },
+  { min: 250.01,max: 350, valor: 3150 },
+  { min: 350.01,max: 450, valor: 3850 },
+  { min: 450.01,max: 550, valor: 4200 },
+  { min: 550.01,max: 750, valor: 6800 },
+  { min: 750.01,max: 1000,valor: 10150 },
+  { min: 1000.01,max: 1200,valor: 12750 },
+  { min: 1200.01,max: Infinity, valor: 15750 }
+];
+const TABLA_VALOR_MOTO = ANIO_TABLAS === 2027 ? TABLA_VALOR_MOTO_2027 : TABLA_VALOR_MOTO_2026;
 
 // ====== MAPA provincia comprador (LEAD / PROSPECTO) ======
 const MAP_PROVINCIA_LEAD_BITRIX = {
@@ -1944,7 +1990,7 @@ const getCil = (m) => getNum(
   };
 
   const getValorRaw = m => {
-    let n = Number(m?.valor_2026_eur);
+    let n = Number(m?.[`valor_${ANIO_TABLAS}_eur`]);
     if (!n) return "";
     if (n < 1000) n *= 1000;
     return String(Math.round(n));
@@ -2071,10 +2117,15 @@ ftCil.textContent = getCil(modeloSeleccionado) === "—" && esElectrico ? "No ap
   }
 
   async function cargarCatalogo() {
-    const res = await fetch(
-      "https://raw.githubusercontent.com/oscarcerezohervasgestion-cell/catalogos-vehiculos/main/catalogo_vehiculos_2026.json",
-      { cache: "no-store" }
-    );
+    // Primero el catálogo alojado en hervas.com; si no está disponible, el de GitHub
+    let res = null;
+    try {
+      res = await fetch(`https://hervas.com/wp-content/uploads/catalogo_vehiculos_${ANIO_TABLAS}.json`, { cache: "no-cache" });
+      if (!res.ok) res = null;
+    } catch (e) { res = null; }
+    if (!res) {
+      res = await fetch(`https://raw.githubusercontent.com/oscarcerezohervasgestion-cell/catalogos-vehiculos/main/catalogo_vehiculos_${ANIO_TABLAS}.json`, { cache: "no-store" });
+    }
     if (!res.ok) throw new Error("HTTP " + res.status);
     CATALOGO = await res.json();
     if (!Array.isArray(CATALOGO)) throw new Error("JSON inválido");
@@ -4611,7 +4662,7 @@ function getValorAjustadoMoto(ccNum){
 function getValorBaseMotoPorCC(ccNum){
   if (!Number.isFinite(ccNum)) return null;
 
-  const tramo = TABLA_VALOR_MOTO_2026.find(t =>
+  const tramo = TABLA_VALOR_MOTO.find(t =>
     ccNum >= t.min && ccNum <= t.max
   );
 
@@ -4619,7 +4670,7 @@ function getValorBaseMotoPorCC(ccNum){
 }
 
 function getValorBaseMotoPorTramo(tramo){
-  const v = MAP_VALOR_MOTO_2026_TRAMO[String(tramo || "").trim()];
+  const v = MAP_VALOR_MOTO_TRAMO[String(tramo || "").trim()];
   return Number.isFinite(v) ? v : null;
 }
 
