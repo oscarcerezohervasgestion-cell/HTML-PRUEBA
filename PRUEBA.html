@@ -1467,7 +1467,7 @@ function getAnioTablas(ahora, loc){
     const forzado = new URLSearchParams(loc.search).get("tablas");
     if (forzado === "2026" || forzado === "2027") return Number(forzado);
   }
-  return ahora.getFullYear() >= 2027 ? 2027 : 2026;
+  return 2027; // 29/12/2026: tablas 2027 desde ya, sin esperar al 1 de enero
 }
 const ANIO_TABLAS = getAnioTablas(new Date(), window.location);
 document.getElementById("ft_anio_tablas").textContent = ANIO_TABLAS;
